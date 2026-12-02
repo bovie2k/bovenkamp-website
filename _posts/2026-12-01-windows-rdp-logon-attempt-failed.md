@@ -26,16 +26,3 @@ Enter that account's password when prompted. Notepad opens under the local accou
 **3. Try RDP again** from the other computer, signing in as `.\username` with the same password.
 
 **GUI version:** Hold Shift, right-click a shortcut such as PowerShell or Notepad (on Windows 11, choose "Show more options" first), and select "Run as different user." If the user name is filled in, choose "Use a different account," then enter `.\username`.
-
-**Other fixes from the same thread**
-
-- If the account uses a PIN or Windows Hello, sign in to the target PC with the full account name (UPN) and password instead of the PIN.
-- If RDP works by IP address but not by hostname, run these as administrator, then restart:
-
-```
-ipconfig /release
-ipconfig /flushdns
-ipconfig /renew
-netsh int ip reset
-netsh winsock reset
-```
