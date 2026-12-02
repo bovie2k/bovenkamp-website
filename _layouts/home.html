@@ -13,11 +13,16 @@ layout: default
 </ul>
 <script>
 (function(){
-  var list = document.getElementById('list'), input = document.getElementById('q');
+  var list = document.getElementById('list'), input = document.getElementById('q'), index = {};
+  fetch('{{ "/search.json" | relative_url }}').then(function(r){ return r.json(); }).then(function(posts){
+    posts.forEach(function(p){ index[p.url] = (p.title + ' ' + p.date + ' ' + p.text).toLowerCase(); });
+  }).catch(function(){});
   input.addEventListener('input', function(){
     var t = input.value.trim().toLowerCase();
     Array.prototype.forEach.call(list.children, function(li){
-      li.style.display = (!t || li.textContent.toLowerCase().indexOf(t) > -1) ? '' : 'none';
+      var a = li.querySelector('a.title');
+      var hay = index[a.getAttribute('href')] || li.textContent.toLowerCase();
+      li.style.display = (!t || hay.indexOf(t) > -1) ? '' : 'none';
     });
   });
 })();
