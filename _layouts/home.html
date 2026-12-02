@@ -1,0 +1,24 @@
+---
+layout: default
+---
+<input id="q" class="search" type="search" placeholder="Search posts..." aria-label="Search posts">
+<ul id="list" class="post-list">
+{% for post in site.posts %}
+  <li>
+    <a class="title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+    <p class="excerpt">{{ post.excerpt | strip_html | truncate: 200 }}</p><hr>
+    <p class="meta">{{ post.date | date: "%B %d, %Y" }}</p>
+  </li>
+{% endfor %}
+</ul>
+<script>
+(function(){
+  var list = document.getElementById('list'), input = document.getElementById('q');
+  input.addEventListener('input', function(){
+    var t = input.value.trim().toLowerCase();
+    Array.prototype.forEach.call(list.children, function(li){
+      li.style.display = (!t || li.textContent.toLowerCase().indexOf(t) > -1) ? '' : 'none';
+    });
+  });
+})();
+</script>
