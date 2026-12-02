@@ -1,6 +1,6 @@
 title: "Bovenkamp.us"
 description: "IT notes: SQL Server, networking, Windows, Microsoft 365"
-baseurl: "/bovenkamp-website"
+baseurl: ""
 markdown: kramdown
 permalink: /:year/:month/:slug/
 exclude:
