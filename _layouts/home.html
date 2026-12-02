@@ -6,7 +6,7 @@ layout: default
 {% for post in site.posts %}
   <li>
     <a class="title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
-    <p class="excerpt">{{ post.excerpt | strip_html | truncate: 200 }}</p><hr>
+    <p class="excerpt">{{ post.excerpt | strip_html | truncate: 200 }}</p>
     <p class="meta">{{ post.date | date: "%B %d, %Y" }}</p>
   </li>
 {% endfor %}
