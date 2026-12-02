@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network Policy Server (NPS) 802.1x Reason Codes | Bovenkamp.us</title>
+<meta name="description" content="https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-r2-and-2008/dd197464(v=ws.10) Reason Code Description 0 The connection request was successfully authenticated...">
+<link rel="icon" type="image/jpeg" sizes="32x32" href="../../../assets/icons/favicon-32.jpeg">
+<link rel="apple-touch-icon" sizes="180x180" href="../../../assets/icons/apple-touch-icon.jpeg">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#41609a;--fg:#ffffff;--muted:#c9d5ec;--code:#2b4170;--line:rgba(255,255,255,.35)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"EB Garamond",Georgia,serif;font-size:21px;line-height:1.6}
+a{color:var(--fg);text-underline-offset:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 2rem}
+.site-header .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem 2rem;padding-top:1.6rem;padding-bottom:1.2rem}
+.site-title{font-family:Jost,system-ui,sans-serif;font-size:1.4rem;font-weight:500;color:var(--fg);text-decoration:none}
+nav{display:flex;gap:1.6rem;flex-wrap:wrap}
+nav a{font-size:1.2rem;text-decoration:none}
+nav a:hover{text-decoration:underline}
+main{padding-top:3.5rem;padding-bottom:4rem}
+h1{font-family:Jost,sans-serif;font-weight:400;font-size:clamp(1.8rem,3vw,2.4rem);line-height:1.15;margin:0 0 1rem}
+h2{font-family:Jost,sans-serif;font-weight:400;font-size:1.8rem;margin:2.2rem 0 .6rem}
+h3{font-family:Jost,sans-serif;font-weight:400;font-size:1.4rem}
+.meta{font-size:1.05rem;color:var(--muted);margin:.4rem 0 1.4rem}
+.meta a{color:var(--muted)}
+.post-list{list-style:none;margin:0;padding:0}
+.post-list li{margin:0 0 2.6rem}
+.post-list a.title{font-family:Jost,sans-serif;font-size:clamp(1.6rem,2.6vw,2.1rem);font-weight:400;line-height:1.15;color:var(--fg);text-decoration:none;display:block;margin-bottom:1rem}
+.post-list a.title:hover{text-decoration:underline;text-underline-offset:6px}
+.excerpt{font-size:1.1rem;line-height:1.6;margin:0}
+.post-list hr{width:260px;margin:1.6rem auto;border:0;border-top:1px solid var(--line)}
+.post-list .meta{margin:0;font-size:1.05rem}
+.search{width:100%;padding:.8rem 1rem;font:inherit;font-size:1.1rem;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--fg);margin:0 0 3rem}
+.search::placeholder{color:var(--muted)}
+article p,article li{font-size:1.15rem;line-height:1.7}
+pre{background:var(--code);border-radius:4px;padding:1rem 1.2rem;overflow-x:auto;font-size:.88rem;line-height:1.5}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--code);padding:.05em .3em;border-radius:3px}
+pre code{background:none;padding:0;font-size:inherit}
+img{max-width:100%;height:auto}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:1.05rem}
+th,td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left;vertical-align:top}
+blockquote{border-left:3px solid var(--line);margin:1.2rem 0;padding-left:1.2rem;color:var(--muted)}
+.site-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem 2rem;padding-top:2rem;padding-bottom:2.5rem;font-size:1.05rem;border-top:1px solid var(--line)}
+.site-footer a{color:var(--muted)}
+.muted{color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="site-title" href="../../../index.html">Bovenkamp.us</a><nav><a href="../../../index.html">Home</a><a href="../../../about/index.html">About</a><a href="../../../sql-updates/index.html">SQL Updates</a><a href="https://stedmansolutions.com" rel="noopener">Stedman Solutions</a></nav></div></header>
+<main class="wrap">
+<article>
+<h1>Network Policy Server (NPS) 802.1x Reason Codes</h1>
+<p class="meta">March 15, 2025 · <a href="../../../category/windows/index.html">Windows</a></p>
+<p><a href="https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-r2-and-2008/dd197464(v=ws.10)">https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-r2-and-2008/dd197464(v=ws.10)</a></p>
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>Reason Code</th><th>Description</th></tr></thead><tbody><tr><td>0</td><td>The connection request was successfully authenticated and authorized by Network Policy Server.</td></tr><tr><td>1</td><td>The connection request failed due to a Network Policy Server error.</td></tr><tr><td>2</td><td>There are insufficient access rights to process the request.</td></tr><tr><td>3</td><td>The Remote Authentication Dial-In User Service (RADIUS) Access-Request message that NPS received from the network access server was malformed.</td></tr><tr><td>4</td><td>The NPS server was unable to access the Active Directory Domain Services (AD&nbsp;DS) global catalog. Because of this, authentication and authorization for the connection request cannot be performed, and access is denied.</td></tr><tr><td>5</td><td>The Network Policy Server was unable to connect to a domain controller in the domain where the user account is located. Because of this, authentication and authorization for the connection request cannot be performed, and access is denied.</td></tr><tr><td>6</td><td>The NPS server is unavailable. This issue can occur if the NPS server is running low on or is out of random access memory (RAM). It can also occur if the NPS server fails to receive the name of a domain controller, if there is a problem with the Security Accounts Manager (SAM) database on the local computer, or in circumstances where there is a Windows&nbsp;NT directory service (NTDS) failure.</td></tr><tr><td>7</td><td>The domain that is specified in the User-Name attribute of the RADIUS message does not exist.</td></tr><tr><td>8</td><td>The user account that is specified in the User-Name attribute of the RADIUS message does not exist.</td></tr><tr><td>9</td><td>An Internet Authentication Service (IAS) extension dynamic link library (DLL) that is installed on the NPS server discarded the connection request.</td></tr><tr><td>10</td><td>An IAS extension dynamic link library (DLL) that is installed on the NPS server has failed and cannot perform its function.</td></tr><tr><td>16</td><td>Authentication failed due to a user credentials mismatch. Either the user name provided does not match an existing user account or the password was incorrect.</td></tr><tr><td>17</td><td>The user's attempt to change their password has failed.</td></tr><tr><td>18</td><td>The authentication method used by the client computer is not supported by Network Policy Server for this connection.</td></tr><tr><td>19</td><td>Challenge Handshake Authentication Protocol (CHAP) is being used as the authentication method for the connection request, however CHAP is not configured to store a reversibly encrypted form of user passwords.With CHAP, reversibly encrypted password storage is required. You can enable reversibly encrypted password storage per user account or for all accounts in a domain using Group Policy. To enable reversibly encrypted password storage for a user account, obtain the properties of a user account in AD&nbsp;DS, click the&nbsp;<strong>Account</strong>&nbsp;tab, and then select the&nbsp;<strong>Store password using reversible encryption</strong>check box.To allow reversibly encrypted password storage for all user accounts in the domain, add the Group Policy Management Editor snap-in to the Microsoft Management Console (MMC) and enable the default domain policy setting&nbsp;<strong>Store password using reversible encryption</strong>&nbsp;at the following path: Computer Configuration | Policies | Windows Settings | Security Settings | Account Policies | Password Policies.</td></tr><tr><td>20</td><td>The client attempted to use LAN Manager authentication, which is not supported by Network Policy Server. To enable the use of LAN Manager authentication, see&nbsp;<a href="https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-r2-and-2008/dd197538(v=ws.10)">NPS: LAN Manager Authentication</a>.</td></tr><tr><td>21</td><td>An IAS extension dynamic link library (DLL) that is installed on the NPS server rejected the connection request.</td></tr><tr><td>22</td><td>Network Policy Server was unable to negotiate the use of an Extensible Authentication Protocol (EAP) type with the client computer.</td></tr><tr><td>23</td><td>An error occurred during the Network Policy Server use of the Extensible Authentication Protocol (EAP). Check EAP log files for EAP errors. By default, these log files are located at&nbsp;<strong>%windir%\System32\Logfiles</strong>.</td></tr><tr><td>32</td><td>NPS is joined to a workgroup and performs the authentication and authorization of connection requests using the local Security Accounts Manager database, however the Access-Request message contains a domain user name. NPS does not have access to a domain user accounts database. The connection request was denied.</td></tr><tr><td>33</td><td>The user that is attempting to connect to the network must change their password.</td></tr><tr><td>34</td><td>The user account that is specified in the RADIUS Access-Request message is disabled.</td></tr><tr><td>35</td><td>The user account that is specified in the RADIUS Access-Request message is expired.</td></tr><tr><td>36</td><td>The user's authentication attempts have exceeded the maximum allowed number of failed attempts specified by the&nbsp;<strong>Account lockout threshold</strong>&nbsp;setting in&nbsp;<strong>Account Lockout Policy</strong>&nbsp;in Group Policy. To unlock the account, obtain the user account properties in the Active Directory Users and Computers Microsoft Management Console (MMC) snap-in, click the&nbsp;<strong>Account</strong>&nbsp;tab, and then click&nbsp;<strong>Unlock account</strong>.</td></tr><tr><td>37</td><td>According to AD&nbsp;DS user account logon hours, the user is not permitted to access the network on this day and time. To change the account logon hours, obtain the user account properties in the Active Directory Users and Computers snap-in, click the&nbsp;<strong>Account</strong>&nbsp;tab, and then click&nbsp;<strong>Logon Hours</strong>. In the&nbsp;<strong>Logon Hours</strong>&nbsp;dialog box, configure the days and times when the user is permitted to access the network.</td></tr></tbody></table></figure>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap"><div><a href="../../../privacy-policy/index.html">Privacy Policy</a> · <a href="https://www.linkedin.com/in/derrickbovenkamp/" rel="noopener">LinkedIn</a> · <a href="https://twitter.com/bovie2k" rel="noopener">X / Twitter</a></div><div class="muted">Bovenkamp.us</div></div></footer>
+</body>
+</html>

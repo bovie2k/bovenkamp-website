@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DANGER!!! REPAIR_ALLOW_DATA_LOSS | Bovenkamp.us</title>
+<meta name="description" content="Danger Do NOT RUN DBCC CheckDB REPAIR_ALLOW_DATA_LOSS DBCC CHECKDB (&#x27;DATABASENAME&#x27;, REPAIR_ALLOW_DATA_LOSS); NEVER run the command above on a production database. As it says you will most likely...">
+<link rel="icon" type="image/jpeg" sizes="32x32" href="../../../assets/icons/favicon-32.jpeg">
+<link rel="apple-touch-icon" sizes="180x180" href="../../../assets/icons/apple-touch-icon.jpeg">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#41609a;--fg:#ffffff;--muted:#c9d5ec;--code:#2b4170;--line:rgba(255,255,255,.35)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"EB Garamond",Georgia,serif;font-size:21px;line-height:1.6}
+a{color:var(--fg);text-underline-offset:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 2rem}
+.site-header .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem 2rem;padding-top:1.6rem;padding-bottom:1.2rem}
+.site-title{font-family:Jost,system-ui,sans-serif;font-size:1.4rem;font-weight:500;color:var(--fg);text-decoration:none}
+nav{display:flex;gap:1.6rem;flex-wrap:wrap}
+nav a{font-size:1.2rem;text-decoration:none}
+nav a:hover{text-decoration:underline}
+main{padding-top:3.5rem;padding-bottom:4rem}
+h1{font-family:Jost,sans-serif;font-weight:400;font-size:clamp(1.8rem,3vw,2.4rem);line-height:1.15;margin:0 0 1rem}
+h2{font-family:Jost,sans-serif;font-weight:400;font-size:1.8rem;margin:2.2rem 0 .6rem}
+h3{font-family:Jost,sans-serif;font-weight:400;font-size:1.4rem}
+.meta{font-size:1.05rem;color:var(--muted);margin:.4rem 0 1.4rem}
+.meta a{color:var(--muted)}
+.post-list{list-style:none;margin:0;padding:0}
+.post-list li{margin:0 0 2.6rem}
+.post-list a.title{font-family:Jost,sans-serif;font-size:clamp(1.6rem,2.6vw,2.1rem);font-weight:400;line-height:1.15;color:var(--fg);text-decoration:none;display:block;margin-bottom:1rem}
+.post-list a.title:hover{text-decoration:underline;text-underline-offset:6px}
+.excerpt{font-size:1.1rem;line-height:1.6;margin:0}
+.post-list hr{width:260px;margin:1.6rem auto;border:0;border-top:1px solid var(--line)}
+.post-list .meta{margin:0;font-size:1.05rem}
+.search{width:100%;padding:.8rem 1rem;font:inherit;font-size:1.1rem;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--fg);margin:0 0 3rem}
+.search::placeholder{color:var(--muted)}
+article p,article li{font-size:1.15rem;line-height:1.7}
+pre{background:var(--code);border-radius:4px;padding:1rem 1.2rem;overflow-x:auto;font-size:.88rem;line-height:1.5}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--code);padding:.05em .3em;border-radius:3px}
+pre code{background:none;padding:0;font-size:inherit}
+img{max-width:100%;height:auto}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:1.05rem}
+th,td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left;vertical-align:top}
+blockquote{border-left:3px solid var(--line);margin:1.2rem 0;padding-left:1.2rem;color:var(--muted)}
+.site-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem 2rem;padding-top:2rem;padding-bottom:2.5rem;font-size:1.05rem;border-top:1px solid var(--line)}
+.site-footer a{color:var(--muted)}
+.muted{color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="site-title" href="../../../index.html">Bovenkamp.us</a><nav><a href="../../../index.html">Home</a><a href="../../../about/index.html">About</a><a href="../../../sql-updates/index.html">SQL Updates</a><a href="https://stedmansolutions.com" rel="noopener">Stedman Solutions</a></nav></div></header>
+<main class="wrap">
+<article>
+<h1>DANGER!!! REPAIR_ALLOW_DATA_LOSS</h1>
+<p class="meta">February 04, 2019 · <a href="../../../category/sql-server/index.html">SQL Server</a></p>
+<figure class="wp-block-image size-full is-resized"><img src="../../../assets/uploads/2019/02/MasterAlarm.gif" alt="" class="wp-image-126" style="width:620px;height:auto"/></figure>
+
+<p>Danger Do NOT RUN DBCC CheckDB REPAIR_ALLOW_DATA_LOSS</p>
+
+<div class="sqs-html-content">
+<p style="white-space: pre-wrap;"><strong>DBCC CHECKDB ('DATABASENAME', REPAIR_ALLOW_DATA_LOSS);</strong></p>
+<p style="white-space: pre-wrap;">NEVER run the command above on a production database. As it says you will most likely loose data.</p>
+</div>
+
+<div class="sqs-html-content">
+<p style="white-space: pre-wrap;">That syntax commands SQL to throw out any corrupted 8K Page. There can be lots of data in that page and there may be multiple pages corrupted.&nbsp;</p>
+<p style="white-space: pre-wrap;">When dealing with SQL Server corruption it doesn’t matter if it is SQL Server 2000, 2005, 2008, 2008R2, 2012, 2014, 2016, 2017, or something newer, the very last option after every other option is exhausted is to use the REPAIR_ALLOW_DATA_LOSS, and to only do that if everything has been copied out of the corrupt tables that can be salvaged.</p>
+<p style="white-space: pre-wrap;"><strong>Here is a breakdown of the CHECKDB or CHECKTABLE options:</strong></p>
+<p style="white-space: pre-wrap;">1) CHECKDB or CHECKTABLE without REPAIR_REBUILD, or REPAIR_ALLOW_DATA_LOSS. This reports on the corruption that is found with no attempt to fix it.</p>
+<p style="white-space: pre-wrap;">2) CHECKDB or CHECKTABLE with REPAIR_REBUILD. Attempts to fix corruption by rebuilding the corrupt data. Generally does not cause data loss, and generally doesn’t do very much. This may fix corruption if it is in a nonclustered index but then again it might not.</p>
+<p style="white-space: pre-wrap;">3) CHECKDB or CHECKTABLE with REPAIR_ALLOW_DATA_LOSS. Scans the database or table for corruption. If corruption is encountered, the page with the corruption is eliminated.&nbsp;&nbsp;ALL DATA associated with that page of data is lost. This will usually fix corruption but it does that by throwing out every page with any corruption. An example would be fixing a dent in your car door by removing the entire door.&nbsp;</p>
+<p style="white-space: pre-wrap;"><strong>Tips when dealing with SQL Server database corruption or errors reported from DBCC CHECKDB or CHECKTABLE.</strong></p>
+<p style="white-space: pre-wrap;">1) Do Not Reboot. Rebooting will not fix data corruption, and if the corruption is in the part of the datafile needed to bring the database online, rebooting may make things worse.</p>
+<p style="white-space: pre-wrap;">2) Before attempting any type of repair be sure that you have a way to get back any data that could be lost during that repair.</p>
+<p style="white-space: pre-wrap;">3) Never run DBCC CHECKDB with REPAIR_ALLOW_DATA_LOSS on a production server. If you do as a last resort need to run with REPAIR_ALLOW_DATA_LOSS use it with CHECKTABLE, never with CHECKDB.</p>
+<p style="white-space: pre-wrap;">4) Ask for help. Talk with someone who has done this type of repair before. Steve and I can help. Please contact us <a href="https://stedmansolutions.com/services/database-corruption-repair/">here</a>. &nbsp;</p>
+</div>
+
+<figure class="wp-block-image size-full"><img src="../../../assets/uploads/2024/01/StedmanSolutions.jpeg" alt="" class="wp-image-129"/></figure>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap"><div><a href="../../../privacy-policy/index.html">Privacy Policy</a> · <a href="https://www.linkedin.com/in/derrickbovenkamp/" rel="noopener">LinkedIn</a> · <a href="https://twitter.com/bovie2k" rel="noopener">X / Twitter</a></div><div class="muted">Bovenkamp.us</div></div></footer>
+</body>
+</html>
