@@ -12,6 +12,7 @@ I can’t take credit for this one. The credit goes to my friend Randolph. His p
 
 This leaves some ram for Windows to use and I’ve found its a good map to follow for production servers.
 
+```
 | RAM Installed in System | Max Server Memory |
 | ------------------------ | ----------------- |
 | 4 GB                     | 2 GB              |
@@ -270,5 +271,7 @@ This leaves some ram for Windows to use and I’ve found its a good map to follo
 | 1016 GB                  | 886 GB            |
 | 1020 GB                  | 889 GB            |
 | 1024 GB                  | 893 GB            |
-** Standard Edition supports a maximum of 64 GB RAM, for SQL Server 2012 and below. SQL Server 2014 Standard Edition and higher supports up to 128 GB RAM.
+```
+
+\*\* Standard Edition supports a maximum of 64 GB RAM, for SQL Server 2012 and below. SQL Server 2014 Standard Edition and higher supports up to 128 GB RAM.
 
