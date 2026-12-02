@@ -11,7 +11,8 @@ layout: post
 I can’t take credit for this one. The credit goes to my friend Randolph. His post is at <https://bornsql.ca/s/memory/> . He even has a script that will do it for you.
 
 This leaves some ram for Windows to use and I’ve found its a good map to follow for production servers.
-| ﻿RAM Installed in System | Max Server Memory |
+
+| RAM Installed in System | Max Server Memory |
 | ------------------------ | ----------------- |
 | 4 GB                     | 2 GB              |
 | 8 GB                     | 5 GB              |
@@ -28,7 +29,7 @@ This leaves some ram for Windows to use and I’ve found its a good map to follo
 | 52 GB                    | 42 GB             |
 | 56 GB                    | 46 GB             |
 | 60 GB                    | 49 GB             |
-| 64 GB\*\*                | 53 GB             |
+| 64 GB**                | 53 GB             |
 | 68 GB                    | 56 GB             |
 | 72 GB                    | 60 GB             |
 | 76 GB                    | 63 GB             |
@@ -44,7 +45,7 @@ This leaves some ram for Windows to use and I’ve found its a good map to follo
 | 116 GB                   | 98 GB             |
 | 120 GB                   | 102 GB            |
 | 124 GB                   | 105 GB            |
-| 128 GB\*\*               | 109 GB            |
+| 128 GB**               | 109 GB            |
 | 132 GB                   | 112 GB            |
 | 136 GB                   | 116 GB            |
 | 140 GB                   | 119 GB            |
@@ -269,5 +270,5 @@ This leaves some ram for Windows to use and I’ve found its a good map to follo
 | 1016 GB                  | 886 GB            |
 | 1020 GB                  | 889 GB            |
 | 1024 GB                  | 893 GB            |
-\*\* Standard Edition supports a maximum of 64 GB RAM, for SQL Server 2012 and below. SQL Server 2014 Standard Edition and higher supports up to 128 GB RAM.
+** Standard Edition supports a maximum of 64 GB RAM, for SQL Server 2012 and below. SQL Server 2014 Standard Edition and higher supports up to 128 GB RAM.
 
