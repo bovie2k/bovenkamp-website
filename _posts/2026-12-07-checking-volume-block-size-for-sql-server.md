@@ -50,9 +50,3 @@ format G: /FS:NTFS /V:DATA /Q /A:64K
 ```
 
 After formatting, run `fsutil fsinfo ntfsinfo G:` again to confirm the change.
-
-## Using the block size in backups
-
-If you back up with SQL Server, the `BLOCKSIZE` option in `BACKUP DATABASE` can be set to match the volume's block size. Test the change before you rely on it in production.
-
-For a deeper look at SQL Server I/O patterns, see Bob Ward's session from the 2014 PASS Summit. Microsoft and community guidance on this topic has changed over the years, so verify against current documentation before applying it to a production system.
