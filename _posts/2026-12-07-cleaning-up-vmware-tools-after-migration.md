@@ -2,7 +2,7 @@
 title: "Cleaning Up VMware Tools After a Migration"
 date: 2026-12-07 12:00:00
 layout: post
-categories: ["VMware", "Hyper-V", "PowerShell"]
+categories: ["VMware", "Hyper-V"]
 ---
 
 Moving a Windows VM off VMware is the easy part. The hard part is the leftovers. VMware Tools leaves behind MSI registrations, services, registry keys, folders, virtual devices, and driver packages. Those leftovers can cause trouble on the new hypervisor, and removing them by hand is slow and easy to get wrong.
