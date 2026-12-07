@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enigma Machine Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --case:#2d3228;
+  --case-edge:#12140e;
+  --panel:#363b30;
+  --metal:#bfc2b2;
+  --key:#ece5cf;
+  --key-shadow:#8f8669;
+  --lamp-on:#ffd25a;
+  --lamp-off:#4a3f1f;
+  --ink:#f1ecdc;
+  --ink-dim:#9ea08f;
+  --window:#f5edd4;
+  --display:"Special Elite","Courier New",monospace;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --k:clamp(26px,7.4vw,52px);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  background:
+    repeating-linear-gradient(92deg,rgba(0,0,0,0) 0 13px,rgba(35,17,6,.22) 14px 16px,rgba(0,0,0,0) 17px 41px,rgba(255,200,140,.05) 42px 44px,rgba(0,0,0,0) 45px 88px,rgba(30,14,4,.18) 89px 91px,rgba(0,0,0,0) 92px 160px),
+    radial-gradient(ellipse at 30% 20%,rgba(255,190,120,.10),rgba(0,0,0,0) 60%),
+    linear-gradient(180deg,#7a4d2b 0%,#633c20 50%,#4d2d17 100%);
+  color:var(--ink);font-family:var(--mono);padding:22px 12px;
+}
+.machine{
+  max-width:960px;margin:0 auto;display:grid;gap:16px;padding:20px;
+  background:linear-gradient(180deg,var(--case) 0%,#21251c 100%);
+  border:2px solid var(--case-edge);border-radius:18px;
+  box-shadow:0 30px 60px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06);
+}
+.plate{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px;border-bottom:1px solid #000;padding-bottom:10px}
+.brand{font-family:var(--display);font-size:34px;letter-spacing:.32em;color:var(--metal)}
+.sub{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim)}
+
+.panel{background:var(--panel);border:1px solid #181b14;border-radius:10px;padding:14px}
+.cap{display:grid;gap:4px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim)}
+.cap b{font-family:var(--display);font-weight:400;font-size:13px;letter-spacing:.08em;color:var(--metal);text-transform:none}
+
+select,input,textarea{
+  background:#14160f;color:var(--ink);border:1px solid #000;border-radius:5px;
+  font:inherit;font-size:13px;padding:5px 7px;
+}
+textarea{width:100%;min-height:70px;resize:vertical}
+textarea.settings{min-height:110px;font-size:12px;letter-spacing:.03em}
+input[type=text]{width:100%;text-transform:uppercase;letter-spacing:.2em}
+select:focus,input:focus,textarea:focus,button:focus-visible,.finger:focus-visible{outline:2px solid #d9a441;outline-offset:2px}
+
+.btn{
+  font:inherit;font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+  background:linear-gradient(#5b6353,#3d4438);color:var(--metal);
+  border:1px solid #111;border-bottom-width:3px;border-radius:6px;padding:7px 12px;cursor:pointer;
+}
+.btn:hover{filter:brightness(1.12)}
+.btn:active{transform:translateY(1px)}
+
+/* Rotor bank */
+.bank{display:grid;grid-template-columns:repeat(3,1fr) minmax(170px,.8fr);gap:12px;align-items:stretch}
+#rotors{display:contents}
+.rotor{
+  background:linear-gradient(180deg,#3a3f35 0%,#2a2e25 100%);
+  border:1px solid #181b14;border-radius:10px;padding:12px;
+  display:grid;gap:10px;justify-items:center;align-content:start;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+}
+.rotor .cap{width:100%}
+.rotor .cap select{width:100%}
+.rotor-name{font-family:var(--display);font-size:15px;color:var(--metal);text-align:center;letter-spacing:.1em}
+
+/* Lid window: the letter of the rotor shows here */
+.face{display:flex;gap:12px;align-items:center;justify-content:center}
+.window{
+  width:92px;height:96px;border-radius:6px;position:relative;
+  background:
+    linear-gradient(180deg,rgba(40,34,20,.6) 0%,rgba(255,255,255,0) 24%,rgba(255,255,255,0) 76%,rgba(40,34,20,.6) 100%),
+    linear-gradient(180deg,#cfc6a9 0%,#f7f0d8 50%,#cfc6a9 100%);
+  box-shadow:0 0 0 3px #7d8273,0 0 0 4px #14160f,inset 0 6px 10px rgba(0,0,0,.45),inset 0 -6px 10px rgba(0,0,0,.35);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:var(--display);color:#1b1a13;overflow:hidden;user-select:none;
+}
+.window::before,.window::after{content:"";position:absolute;top:0;bottom:0;width:14px;pointer-events:none}
+.window::before{left:0;background:linear-gradient(90deg,rgba(20,16,8,.6),rgba(0,0,0,0))}
+.window::after{right:0;background:linear-gradient(270deg,rgba(20,16,8,.6),rgba(0,0,0,0))}
+.window .cur{font-size:52px;line-height:1}
+.window .prev,.window .next{font-size:17px;line-height:1.15;color:#8b8570}
+.window.roll .cur{animation:roll .22s ease-out}
+@keyframes roll{from{transform:translateY(-40%);opacity:.2}to{transform:none;opacity:1}}
+
+/* Notch lamp: lights when this rotor is at its notch, which steps the rotor to its left */
+.notchlamp{
+  position:absolute;top:7px;right:8px;width:8px;height:8px;border-radius:50%;
+  background:#3a1a10;box-shadow:inset 0 1px 2px #000;z-index:1;
+}
+.notchlamp.on{background:#ff6a3d;box-shadow:0 0 8px #ff6a3d}
+
+/* Finger wheel: drag up or down, scroll, or use the arrow keys */
+.finger{
+  position:relative;width:34px;height:96px;border-radius:5px;overflow:hidden;
+  background:#1d2019;box-shadow:0 2px 0 #0b0d08,inset 0 1px 0 rgba(255,255,255,.12);
+  cursor:ns-resize;touch-action:none;
+}
+.teeth{
+  position:absolute;left:0;right:0;top:-10px;height:calc(100% + 20px);
+  background:repeating-linear-gradient(180deg,#9aa08c 0 3px,#3e4337 3px 7px);
+  will-change:transform;
+}
+.finger::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.7),rgba(255,255,255,.16) 38%,rgba(0,0,0,0) 55%,rgba(0,0,0,.65));
+}
+
+/* Ratchet pawl: a steel lever that clicks as the rotor steps */
+.pawl{
+  width:92px;height:7px;border-radius:4px;transform-origin:0 50%;
+  background:linear-gradient(180deg,#e2e4da,#8c9084 60%,#4b4f45);
+  box-shadow:0 1px 0 #0b0d08;
+}
+.pawl.kick{animation:kick .25s ease-out}
+@keyframes kick{0%{transform:rotate(0)}35%{transform:rotate(-7deg)}100%{transform:rotate(0)}}
+.finger-cap{text-align:center;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim)}
+.finger-cap b{display:block;font-family:var(--display);font-weight:400;font-size:12px;letter-spacing:.08em;color:var(--metal);text-transform:none}
+
+.refl{
+  background:linear-gradient(180deg,#3a3f35 0%,#2a2e25 100%);border:1px solid #181b14;border-radius:10px;padding:12px;
+  display:grid;gap:12px;align-content:space-between;
+}
+.refl select{width:100%}
+.refl .note{font-size:11px;color:var(--ink-dim);line-height:1.4}
+
+/* Lamp board and keyboard */
+.keyboard{
+  background:#1c1f18;border:1px solid #0c0e09;border-radius:12px;padding:16px;
+  display:grid;gap:14px;justify-items:center;
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.5);
+}
+.grid{display:grid;gap:calc(var(--k)*.15);justify-items:center}
+.row{display:flex;gap:calc(var(--k)*.15)}
+.lamp{
+  width:var(--k);height:var(--k);border-radius:50%;display:grid;place-items:center;
+  font-family:var(--display);font-size:calc(var(--k)*.4);
+  background:radial-gradient(circle at 50% 35%,var(--lamp-off),#2a2410);color:#6b5a2a;
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.6);transition:background .08s,box-shadow .08s;
+}
+.lamp.on{
+  background:radial-gradient(circle at 50% 35%,#fff4c6,var(--lamp-on) 60%,#c99520);
+  color:#4a3a06;box-shadow:0 0 22px rgba(255,205,90,.75);
+}
+.key{
+  width:var(--k);height:var(--k);border:0;border-radius:7px;cursor:pointer;padding:0;
+  font-family:var(--display);font-size:calc(var(--k)*.42);color:#2a2a20;
+  background:linear-gradient(#faf5e6,#d9d0b6);
+  border-bottom:calc(var(--k)*.09) solid var(--key-shadow);
+  box-shadow:0 2px 3px rgba(0,0,0,.45);
+}
+.key:hover{filter:brightness(1.04)}
+.key:active,.key.down{transform:translateY(2px);border-bottom-width:calc(var(--k)*.05)}
+.key:focus-visible{outline:2px solid #d9a441;outline-offset:2px}
+
+/* Plugboard, path, tape */
+.plugbox{display:grid;gap:8px}
+.plugrow{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
+.err{font-size:12px;min-height:16px;color:#f0a58f}
+.pairs{font-size:12px;color:var(--ink-dim);letter-spacing:.1em}
+.path{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;text-align:center}
+.path div{display:grid;gap:4px}
+.path small{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim)}
+.path span{
+  font-family:var(--display);font-size:20px;color:var(--metal);
+  background:#14160f;border:1px solid #000;border-radius:5px;padding:4px 0;
+}
+.path .pl span{color:#ffd66e}
+.tapes{display:grid;gap:10px}
+.tape{
+  background:#e6dcbd;color:#2a2620;border-radius:4px;padding:10px 14px;
+  box-shadow:inset 0 0 0 1px #b9ad8a;min-height:64px;
+}
+.tape h3{margin:0 0 4px;font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#6a6048}
+.tape pre{
+  margin:0;font-family:var(--mono);font-size:15px;letter-spacing:.12em;line-height:1.6;
+  white-space:pre-wrap;word-break:break-all;min-height:1.6em;
+}
+.actions{display:grid;gap:10px}
+.row2{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.foot{font-size:11px;color:var(--ink-dim);line-height:1.5}
+
+@media (max-width:760px){
+  .bank{grid-template-columns:1fr 1fr 1fr}
+  .refl{grid-column:1 / -1}
+  .plugrow{grid-template-columns:1fr}
+  .path{grid-template-columns:repeat(9,minmax(0,1fr))}
+  .path span{font-size:15px}
+  .window{width:auto;min-width:64px}
+  .pawl{width:100%}
+  .finger{height:72px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="machine">
+  <header class="plate">
+    <div class="brand">ENIGMA</div>
+    <div class="sub">Schl&uuml;sselmaschine (key machine) &middot; Model I simulator</div>
+  </header>
+
+  <section class="bank" aria-label="Rotors and reflector">
+    <div id="rotors"></div>
+    <div class="refl">
+      <label class="cap"><b>Umkehrwalze &middot; reflector</b>
+        <select id="refl" aria-label="Reflector">
+          <option value="B">B</option>
+          <option value="C">C</option>
+        </select>
+      </label>
+      <div class="note">The reflector sends each signal back through the rotors on a different path. A letter never encrypts to itself.</div>
+      <button class="btn" id="reset" type="button">Grundstellung &middot; reset to start</button>
+      <button class="btn" id="random" type="button">Zufall &middot; random key</button>
+    </div>
+  </section>
+
+  <section class="keyboard" aria-label="Lamp board and keyboard">
+    <div id="lamps" class="grid" aria-label="Lamp board"></div>
+    <div id="keys" class="grid" aria-label="Keyboard"></div>
+  </section>
+
+  <section class="panel plugbox">
+    <div class="plugrow">
+      <label class="cap"><b>Steckerbrett &middot; plugboard</b>Up to 10 pairs, e.g. AT BM DZ
+        <input id="plug" type="text" maxlength="40" spellcheck="false" autocomplete="off" value="AT BM DZ GK" aria-describedby="plugErr">
+      </label>
+      <button class="btn" id="plugClear" type="button">Clear plugs</button>
+    </div>
+    <div id="plugErr" class="err" role="status"></div>
+    <div id="pairs" class="pairs">Plugs: none</div>
+  </section>
+
+  <section class="panel">
+    <div class="cap" style="margin-bottom:8px"><b>Stromweg &middot; signal path</b>Last key pressed, through plugboard, rotors and reflector</div>
+    <div id="path" class="path" aria-live="polite"></div>
+  </section>
+
+  <section class="tapes" aria-label="Paper tape">
+    <div class="tape"><h3>Klartext &middot; plain</h3><pre id="plain"></pre></div>
+    <div class="tape"><h3>Geheimtext &middot; cipher</h3><pre id="cipher"></pre></div>
+  </section>
+
+  <section class="actions panel">
+    <label class="cap"><b>Nachricht &middot; message</b>Type here, or press keys on the board. Non-letters are ignored.
+      <textarea id="msg" spellcheck="false" aria-label="Message to encipher"></textarea>
+    </label>
+    <div class="row2">
+      <button class="btn" id="run" type="button">Run message through machine</button>
+      <button class="btn" id="clear" type="button">Clear tape</button>
+    </div>
+    <div class="row2">
+      <button class="btn" id="copySettings" type="button">Copy settings</button>
+      <button class="btn" id="copyTape" type="button">Copy tape</button>
+      <button class="btn" id="copyBoth" type="button">Copy settings and tape</button>
+    </div>
+    <label class="cap"><b>Einstellungen &middot; enter settings</b>Paste settings in the same format as Copy settings, then apply
+      <textarea id="settingsIn" class="settings" spellcheck="false" aria-describedby="settingsErr"
+        placeholder="Rotors (left to right): I II III&#10;Rings: 01 01 01&#10;Start positions: A A A&#10;Reflector: B&#10;Plugboard: AT BM DZ GK"></textarea>
+    </label>
+    <div class="row2">
+      <button class="btn" id="applySettings" type="button">Apply settings</button>
+      <span id="settingsErr" class="err" role="status"></span>
+    </div>
+    <div class="foot">To decipher, enter the same settings and start positions, then enter the cipher text. Settings and window positions are kept between presses.</div>
+  </section>
+</main>
+
+<script>
+(() => {
+  "use strict";
+
+  const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  const code = ch => ch.charCodeAt(0) - 65;
+
+  // Historical Enigma I rotor wirings and turnover notches (rotors I to V)
+  const ROTORS = {
+    I:   { w: "EKMFLGDQVZNTOWYHXUSPAIBRCJ", n: "Q" },
+    II:  { w: "AJDKSIRUXBLHWTMCQGZNPYFVOE", n: "E" },
+    III: { w: "BDFHJLCPRTXVZNYEIWGAKMUSQO", n: "V" },
+    IV:  { w: "ESOVPZJAYQUIRHXLNFTGKDCMWB", n: "J" },
+    V:   { w: "VZBRGITYUPSDNHLXAWMJQOFECK", n: "Z" }
+  };
+  const REFL = {
+    B: "YRUHQSLDPXNGOKMIEBFZCWVJAT",
+    C: "FVPJIAOYEDRZXWGCTKUQSBNMHL"
+  };
+  const REFLN = {};
+  for (const k in REFL) REFLN[k] = [...REFL[k]].map(code);
+
+  const ROWS = ["QWERTZUIO", "ASDFGHJK", "PYXCVBNML"];
+  const SLOT_NAMES = ["Left", "Middle", "Right"];
+
+  function makeRotor(type) {
+    const src = ROTORS[type];
+    const w = [...src.w].map(code);
+    const inv = new Array(26);
+    w.forEach((o, i) => { inv[o] = i; });
+    return { type, w, inv, notch: code(src.n), pos: 0, start: 0, ring: 0 };
+  }
+
+  const M = {
+    rotors: [makeRotor("I"), makeRotor("II"), makeRotor("III")], // [left, middle, right]
+    refl: "B",
+    plug: [...Array(26).keys()],
+    pairs: []
+  };
+
+  // Contact index shifts with window position minus ring offset
+  function offsetOf(r) { return (r.pos - r.ring + 26) % 26; }
+  function fwd(r, x) {
+    const off = offsetOf(r);
+    return (r.w[(x + off) % 26] - off + 26) % 26;
+  }
+  function bwd(r, x) {
+    const off = offsetOf(r);
+    const j = r.inv[(x + off) % 26];
+    return (j - off + 26) % 26;
+  }
+
+  // Odometer with double-stepping of the middle rotor
+  function stepRotors() {
+    const [L, Mid, R] = M.rotors;
+    if (Mid.pos === Mid.notch) {
+      Mid.pos = (Mid.pos + 1) % 26;
+      L.pos = (L.pos + 1) % 26;
+    } else if (R.pos === R.notch) {
+      Mid.pos = (Mid.pos + 1) % 26;
+    }
+    R.pos = (R.pos + 1) % 26;
+  }
+
+  function encipher(ch) {
+    stepRotors();
+    const [L, Mid, R] = M.rotors;
+    const stages = [];
+    let x = M.plug[code(ch)];
+    stages.push(x);
+    for (const r of [R, Mid, L]) { x = fwd(r, x); stages.push(x); }
+    x = REFLN[M.refl][x]; stages.push(x);
+    for (const r of [L, Mid, R]) { x = bwd(r, x); stages.push(x); }
+    x = M.plug[x]; stages.push(x);
+    return { out: LETTERS[x], stages: stages.map(i => LETTERS[i]) };
+  }
+
+  // Plugboard: returns an error message, or "" when applied
+  function applyPlug(text) {
+    const letters = text.toUpperCase().replace(/[^A-Z]/g, "");
+    if (letters.length % 2) return "Odd number of letters. Each plug needs two.";
+    if (letters.length > 20) return "At most 10 plugs.";
+    const seen = new Set();
+    const plug = [...Array(26).keys()];
+    const pairs = [];
+    for (let i = 0; i < letters.length; i += 2) {
+      const a = letters[i], b = letters[i + 1];
+      if (a === b) return a + " cannot be plugged to itself.";
+      if (seen.has(a) || seen.has(b)) return (seen.has(a) ? a : b) + " is already plugged.";
+      seen.add(a); seen.add(b);
+      plug[code(a)] = code(b); plug[code(b)] = code(a);
+      pairs.push(a + b);
+    }
+    M.plug = plug;
+    M.pairs = pairs;
+    return "";
+  }
+
+  // Unpredictable random integer in [0, n) from the browser's crypto source
+  function rnd(n) {
+    const a = new Uint32Array(1);
+    crypto.getRandomValues(a);
+    return a[0] % n;
+  }
+
+  // Rotor bank
+  const rotorsEl = document.getElementById("rotors");
+  const typeOptions = Object.keys(ROTORS).map(t => `<option value="${t}">${t}</option>`).join("");
+  const ringOptions = Array.from({ length: 26 }, (_, i) =>
+    `<option value="${i}">${String(i + 1).padStart(2, "0")} ${LETTERS[i]}</option>`).join("");
+  rotorsEl.innerHTML = SLOT_NAMES.map((name, i) => `
+    <div class="rotor" data-slot="${i}">
+      <div class="rotor-name">${name.toUpperCase()}</div>
+      <div class="face">
+        <div class="window" aria-hidden="true">
+          <span class="prev"></span><span class="cur"></span><span class="next"></span>
+          <i class="notchlamp" title="Notch: lights at the turnover letter"></i>
+        </div>
+        <div class="finger" tabindex="0" role="slider" aria-label="${name} rotor finger wheel"
+             aria-valuemin="1" aria-valuemax="26" aria-valuenow="1" aria-valuetext="A">
+          <div class="teeth"></div>
+        </div>
+      </div>
+      <div class="finger-cap"><b>Fingerrad &middot; finger wheel</b>drag, scroll or use arrow keys</div>
+      <div class="pawl" aria-hidden="true" title="Ratchet pawl"></div>
+      <label class="cap"><b>Walzenlage &middot; rotor type</b>
+        <select class="rtype" aria-label="${name} rotor type">${typeOptions}</select>
+      </label>
+      <label class="cap"><b>Ringstellung &middot; ring setting</b>
+        <select class="ring" aria-label="${name} ring setting">${ringOptions}</select>
+      </label>
+    </div>`).join("");
+
+  const rotorEls = [...rotorsEl.querySelectorAll(".rotor")];
+
+  // Lamp board and keyboard
+  const lampEls = {}, keyEls = {};
+  const lampsEl = document.getElementById("lamps");
+  const keysEl = document.getElementById("keys");
+  for (const row of ROWS) {
+    const lr = document.createElement("div"); lr.className = "row";
+    const kr = document.createElement("div"); kr.className = "row";
+    for (const ch of row) {
+      const lamp = document.createElement("div");
+      lamp.className = "lamp"; lamp.textContent = ch; lamp.setAttribute("aria-hidden", "true");
+      lampEls[ch] = lamp; lr.appendChild(lamp);
+      const key = document.createElement("button");
+      key.type = "button"; key.className = "key"; key.textContent = ch;
+      key.setAttribute("aria-label", "Key " + ch);
+      key.addEventListener("click", () => typeKey(ch));
+      keyEls[ch] = key; kr.appendChild(key);
+    }
+    lampsEl.appendChild(lr); keysEl.appendChild(kr);
+  }
+
+  // Tape
+  let plainRaw = "", cipherRaw = "";
+  const plainEl = document.getElementById("plain");
+  const cipherEl = document.getElementById("cipher");
+  function fmt(s) {
+    const groups = s.match(/.{1,5}/g) || [];
+    const lines = [];
+    for (let i = 0; i < groups.length; i += 10) lines.push(groups.slice(i, i + 10).join(" "));
+    return lines.join("\n");
+  }
+  function renderTape() {
+    plainEl.textContent = fmt(plainRaw);
+    cipherEl.textContent = fmt(cipherRaw);
+  }
+
+  // Display
+  const reflSel = document.getElementById("refl");
+  const plugInput = document.getElementById("plug");
+  const plugErr = document.getElementById("plugErr");
+  const pairsEl = document.getElementById("pairs");
+  const pathEl = document.getElementById("path");
+  const PATH_LABELS = ["Plug", "Right", "Middle", "Left", "Reflector", "Left", "Middle", "Right", "Plug"];
+
+  function restart(node, cls) {
+    node.classList.remove(cls);
+    void node.offsetWidth;
+    node.classList.add(cls);
+  }
+
+  function render() {
+    M.rotors.forEach((r, i) => {
+      const el = rotorEls[i];
+      const win = el.querySelector(".window");
+      const pawl = el.querySelector(".pawl");
+      const fg = el.querySelector(".finger");
+      if (el._last === undefined) { el._last = r.pos; el._acc = 0; }
+      const d = ((r.pos - el._last + 39) % 26) - 13; // signed steps since last render
+      if (d !== 0) {
+        el._acc += d;
+        el._last = r.pos;
+        restart(win, "roll");
+        restart(pawl, "kick");
+      }
+      win.querySelector(".cur").textContent = LETTERS[r.pos];
+      win.querySelector(".prev").textContent = LETTERS[(r.pos + 25) % 26];
+      win.querySelector(".next").textContent = LETTERS[(r.pos + 1) % 26];
+      win.querySelector(".notchlamp").classList.toggle("on", r.pos === r.notch);
+      el.querySelector(".teeth").style.transform = `translateY(${-((el._acc * 4) % 7 + 7) % 7}px)`;
+      fg.setAttribute("aria-valuenow", String(r.pos + 1));
+      fg.setAttribute("aria-valuetext", LETTERS[r.pos]);
+      el.querySelector(".rtype").value = r.type;
+      el.querySelector(".ring").value = String(r.ring);
+    });
+    reflSel.value = M.refl;
+    pairsEl.textContent = "Plugs (" + M.pairs.length + "/10): " + (M.pairs.length ? M.pairs.join(" ") : "none");
+  }
+
+  function setPath(stages) {
+    pathEl.innerHTML = stages.map((l, i) =>
+      `<div class="${i === 0 || i === 8 ? "pl" : ""}"><small>${PATH_LABELS[i]}</small><span>${l}</span></div>`
+    ).join("");
+  }
+
+  function flash(ch) {
+    const l = lampEls[ch];
+    l.classList.add("on");
+    clearTimeout(l._t);
+    l._t = setTimeout(() => l.classList.remove("on"), 700);
+  }
+
+  function pressVisual(ch) {
+    const k = keyEls[ch];
+    k.classList.add("down");
+    setTimeout(() => k.classList.remove("down"), 120);
+  }
+
+  function typeKey(ch) {
+    pressVisual(ch);
+    const res = encipher(ch);
+    plainRaw += ch;
+    cipherRaw += res.out;
+    flash(res.out);
+    setPath(res.stages);
+    renderTape();
+    render();
+  }
+
+  // Turn a rotor by hand with its finger wheel; this also sets its start position
+  function turn(i, dir) {
+    const r = M.rotors[i];
+    r.pos = (r.pos + dir + 26) % 26;
+    r.start = r.pos;
+    render();
+  }
+
+  rotorEls.forEach((el, i) => {
+    el.querySelector(".rtype").addEventListener("change", e => {
+      const type = e.target.value;
+      const old = M.rotors[i];
+      const fresh = makeRotor(type);
+      fresh.ring = old.ring; fresh.pos = old.pos; fresh.start = old.start;
+      const other = M.rotors.findIndex((r, j) => j !== i && r.type === type);
+      if (other >= 0) {
+        const o = M.rotors[other];
+        const back = makeRotor(old.type);
+        back.ring = o.ring; back.pos = o.pos; back.start = o.start;
+        M.rotors[other] = back;
+      }
+      M.rotors[i] = fresh;
+      render();
+    });
+    el.querySelector(".ring").addEventListener("change", e => {
+      M.rotors[i].ring = Number(e.target.value);
+      render();
+    });
+
+    const fg = el.querySelector(".finger");
+    let drag = null;
+    fg.addEventListener("pointerdown", e => {
+      drag = { y: e.clientY };
+      fg.setPointerCapture(e.pointerId);
+    });
+    fg.addEventListener("pointermove", e => {
+      if (!drag) return;
+      let dy = drag.y - e.clientY; // dragging up moves the rotor forward
+      while (Math.abs(dy) >= 8) {
+        const dir = Math.sign(dy);
+        turn(i, dir);
+        drag.y -= dir * 8;
+        dy = drag.y - e.clientY;
+      }
+    });
+    const endDrag = () => { drag = null; };
+    fg.addEventListener("pointerup", endDrag);
+    fg.addEventListener("pointercancel", endDrag);
+    fg.addEventListener("wheel", e => {
+      e.preventDefault();
+      turn(i, e.deltaY < 0 ? 1 : -1);
+    }, { passive: false });
+    fg.addEventListener("keydown", e => {
+      if (e.key === "ArrowUp") { e.preventDefault(); turn(i, 1); }
+      if (e.key === "ArrowDown") { e.preventDefault(); turn(i, -1); }
+    });
+  });
+
+  reflSel.addEventListener("change", e => { M.refl = e.target.value; render(); });
+
+  document.getElementById("reset").addEventListener("click", () => {
+    M.rotors.forEach(r => { r.pos = r.start; });
+    render();
+  });
+
+  // Random key: new rotors, rings, starts, reflector and plugboard. Tapes are kept.
+  document.getElementById("random").addEventListener("click", () => {
+    const shuffle = arr => {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = rnd(i + 1);
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    };
+    const types = shuffle(Object.keys(ROTORS)).slice(0, 3);
+    M.rotors = types.map(t => {
+      const r = makeRotor(t);
+      r.ring = rnd(26);
+      r.pos = rnd(26);
+      r.start = r.pos;
+      return r;
+    });
+    M.refl = rnd(2) === 0 ? "B" : "C";
+    const count = 3 + rnd(8); // 3 to 10 plugs
+    const letters = shuffle(LETTERS.split("")).slice(0, count * 2);
+    const pairs = [];
+    for (let i = 0; i < letters.length; i += 2) pairs.push(letters[i] + letters[i + 1]);
+    plugInput.value = pairs.join(" ");
+    applyPlug(plugInput.value);
+    plugErr.textContent = "";
+    render();
+  });
+
+  plugInput.addEventListener("input", () => {
+    const err = applyPlug(plugInput.value);
+    plugErr.textContent = err ? err + " Plugboard unchanged." : "";
+    render();
+  });
+  document.getElementById("plugClear").addEventListener("click", () => {
+    plugInput.value = "";
+    applyPlug("");
+    plugErr.textContent = "";
+    render();
+  });
+
+  // Message and tape
+  document.getElementById("run").addEventListener("click", () => {
+    const msgEl = document.getElementById("msg");
+    const letters = msgEl.value.toUpperCase().replace(/[^A-Z]/g, "");
+    let last = null;
+    for (const ch of letters) {
+      last = encipher(ch);
+      plainRaw += ch;
+      cipherRaw += last.out;
+    }
+    if (last) { flash(last.out); setPath(last.stages); }
+    renderTape();
+    render();
+  });
+  document.getElementById("clear").addEventListener("click", () => {
+    plainRaw = ""; cipherRaw = "";
+    renderTape();
+  });
+
+  // Copy text: settings, tape, or both
+  function settingsText() {
+    const rot = M.rotors.map(r => r.type).join(" ");
+    const rings = M.rotors.map(r => String(r.ring + 1).padStart(2, "0")).join(" ");
+    const start = M.rotors.map(r => LETTERS[r.start]).join(" ");
+    const plugs = M.pairs.length ? M.pairs.join(" ") : "none";
+    return "Rotors (left to right): " + rot + "\n" +
+      "Rings: " + rings + "\n" +
+      "Start positions: " + start + "\n" +
+      "Reflector: " + M.refl + "\n" +
+      "Plugboard: " + plugs;
+  }
+  function tapeText() { return fmt(cipherRaw); }
+
+  function bindCopy(id, getText, label) {
+    const b = document.getElementById(id);
+    b.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(getText());
+        b.textContent = "Copied";
+      } catch (_) {
+        b.textContent = "Copy blocked";
+      }
+      setTimeout(() => { b.textContent = label; }, 1500);
+    });
+  }
+  bindCopy("copySettings", settingsText, "Copy settings");
+  bindCopy("copyTape", tapeText, "Copy tape");
+  bindCopy("copyBoth", () => tapeText() + "\n\n" + settingsText(), "Copy settings and tape");
+
+  // Enter settings in the same format as Copy settings
+  function parseSettings(text) {
+    const field = name => {
+      const m = text.match(new RegExp("^\\s*" + name + "\\s*:\\s*(.*)$", "im"));
+      return m ? m[1].trim() : null;
+    };
+    const rotStr = field("Rotors \\(left to right\\)");
+    const ringStr = field("Rings");
+    const startStr = field("Start positions");
+    const reflStr = field("Reflector");
+    const plugStr = field("Plugboard");
+    if ([rotStr, ringStr, startStr, reflStr, plugStr].includes(null)) {
+      return { error: "Missing a line. Expected Rotors, Rings, Start positions, Reflector and Plugboard." };
+    }
+    const types = rotStr.toUpperCase().split(/\s+/);
+    if (types.length !== 3 || types.some(t => !ROTORS[t]) || new Set(types).size !== 3) {
+      return { error: "Rotors need three different numbers from I to V." };
+    }
+    const rings = ringStr.split(/\s+/).map(Number);
+    if (rings.length !== 3 || rings.some(n => !(n >= 1 && n <= 26))) {
+      return { error: "Rings need three numbers from 01 to 26." };
+    }
+    const starts = startStr.toUpperCase().split(/\s+/);
+    if (starts.length !== 3 || starts.some(s => !/^[A-Z]$/.test(s))) {
+      return { error: "Start positions need three letters." };
+    }
+    const refl = reflStr.toUpperCase();
+    if (refl !== "B" && refl !== "C") return { error: "Reflector must be B or C." };
+    const plugs = plugStr.toLowerCase() === "none" ? "" : plugStr;
+    return { types, rings, starts, refl, plugs };
+  }
+
+  const settingsIn = document.getElementById("settingsIn");
+  const settingsErr = document.getElementById("settingsErr");
+  document.getElementById("applySettings").addEventListener("click", () => {
+    const s = parseSettings(settingsIn.value);
+    if (s.error) { settingsErr.textContent = s.error; return; }
+    const plugMsg = applyPlug(s.plugs);
+    if (plugMsg) { settingsErr.textContent = plugMsg; return; }
+    M.rotors = s.types.map((t, i) => {
+      const r = makeRotor(t);
+      r.ring = s.rings[i] - 1;
+      r.start = code(s.starts[i]);
+      r.pos = r.start;
+      return r;
+    });
+    M.refl = s.refl;
+    plugInput.value = M.pairs.join(" ");
+    plugErr.textContent = "";
+    settingsErr.textContent = "";
+    render();
+  });
+
+  // Physical keyboard
+  document.addEventListener("keydown", e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const t = e.target;
+    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT")) return;
+    if (t && t.classList && t.classList.contains("finger")) return;
+    if (/^[a-z]$/i.test(e.key)) typeKey(e.key.toUpperCase());
+  });
+
+  applyPlug(plugInput.value);
+  render();
+  renderTape();
+})();
+</script>
+</body>
+</html>

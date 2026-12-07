@@ -1,0 +1,8 @@
+title: "Bovenkamp.us"
+description: "IT notes: SQL Server, networking, Windows, Microsoft 365"
+baseurl: ""
+markdown: kramdown
+permalink: /:year/:month/:slug/
+exclude:
+  - Gemfile
+  - Gemfile.lock

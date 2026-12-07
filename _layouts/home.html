@@ -1,0 +1,29 @@
+---
+layout: default
+---
+<input id="q" class="search" type="search" placeholder="Search posts..." aria-label="Search posts">
+<ul id="list" class="post-list">
+{% for post in site.posts %}
+  <li>
+    <a class="title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+    <p class="excerpt">{{ post.excerpt | strip_html | truncate: 200 }}</p>
+    <p class="meta">{{ post.date | date: "%B %d, %Y" }}</p>
+  </li>
+{% endfor %}
+</ul>
+<script>
+(function(){
+  var list = document.getElementById('list'), input = document.getElementById('q'), index = {};
+  fetch('{{ "/search.json" | relative_url }}').then(function(r){ return r.json(); }).then(function(posts){
+    posts.forEach(function(p){ index[p.url] = (p.title + ' ' + p.date + ' ' + p.text).toLowerCase(); });
+  }).catch(function(){});
+  input.addEventListener('input', function(){
+    var t = input.value.trim().toLowerCase();
+    Array.prototype.forEach.call(list.children, function(li){
+      var a = li.querySelector('a.title');
+      var hay = index[a.getAttribute('href')] || li.textContent.toLowerCase();
+      li.style.display = (!t || hay.indexOf(t) > -1) ? '' : 'none';
+    });
+  });
+})();
+</script>
