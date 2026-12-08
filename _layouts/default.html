@@ -7,7 +7,7 @@
 <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | truncate: 200 }}">
 <link rel="icon" type="image/jpeg" sizes="32x32" href="{{ '/assets/icons/favicon-32.jpeg' | relative_url }}">
 <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/icons/apple-touch-icon.jpeg' | relative_url }}">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet"><style>
+<link rel="stylesheet" href="/assets/fonts/fonts.css"><style>
 :root{--bg:#41609a;--fg:#ffffff;--muted:#c9d5ec;--code:#2b4170;--line:rgba(255,255,255,.35)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:"EB Garamond",Georgia,serif;font-size:21px;line-height:1.6}
@@ -68,6 +68,7 @@ blockquote{border-left:3px solid var(--line);margin:1.2rem 0;padding-left:1.2rem
 </main>
 <footer class="site-footer"><div class="wrap">
   <div>
+    <a href="{{ '/licenses/' | relative_url }}">Licenses</a> ·
     <a href="{{ '/privacy-policy/' | relative_url }}">Privacy Policy</a> ·
     <a href="https://www.linkedin.com/in/derrickbovenkamp/" rel="noopener">LinkedIn</a> ·
     <a href="https://x.com/bovie2k" rel="noopener">X</a>

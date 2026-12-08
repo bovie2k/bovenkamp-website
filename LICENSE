@@ -28,3 +28,12 @@ Licensed under the Creative Commons Attribution 4.0 International License
 (CC BY 4.0). Full text: https://creativecommons.org/licenses/by/4.0/legalcode
 You may share and adapt this content, including for commercial purposes, as
 long as you give appropriate credit and indicate any changes made.
+
+3. Third-party fonts
+
+The site uses these self-hosted fonts, each under its own license. The license file for each is included in its folder under assets/fonts/.
+
+- Jost, SIL Open Font License 1.1
+- EB Garamond, SIL Open Font License 1.1
+- IBM Plex Mono, SIL Open Font License 1.1
+- Special Elite, Apache License 2.0
