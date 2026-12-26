@@ -14,8 +14,7 @@
   :root{
     --bg:#0f1115; --fg:#eef0f3; --muted:#9aa0a9;
     --face:#171a21; --rim:#cfd3da; --tick:#cfd3da; --hand:#eef0f3;
-    --sec:#ff6b6b; --gmt:#ffa94d; --bezel:#2b2f38;
-  }
+    --sec:#ff6b6b; --gmt:#ffa94d; --bezel:#2b2f38;  }
 }
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
@@ -31,6 +30,10 @@ h1{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
 .rim{fill:none;stroke:var(--rim);stroke-width:1.2;opacity:.4}
 .tick{stroke:var(--tick);stroke-width:.8}
 .hidx{fill:var(--tick)}
+html[data-theme="dark"][data-lume="on"]{--hand:#d9f8c4;--lumec:#d9f8c4}
+html[data-theme="light"][data-lume="on"]{--hand:#8fd67a;--lumec:#8fd67a}
+html[data-lume="on"] .lume{filter:drop-shadow(0 0 2px rgba(150,230,110,.6))}
+html[data-lume="on"] .lumefill{fill:var(--lumec)}
 .num{fill:var(--fg);font-size:12px;font-weight:600;text-anchor:middle;dominant-baseline:central}
 .dwin{fill:var(--face);stroke:var(--rim);stroke-width:1.4}
 .brand{fill:var(--fg);font-size:7.5px;font-weight:600;letter-spacing:1.4px;text-anchor:middle;dominant-baseline:central;opacity:.85}
@@ -41,6 +44,10 @@ h1{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
 .bezelhit{fill:transparent}
 .bezelband{fill:none;stroke:var(--bezel);stroke-width:18}
 .bezeledge{fill:none;stroke:var(--rim);stroke-width:1.2}
+html[data-theme="light"]{--bg:#f4f4f2;--fg:#1d1d1f;--muted:#6b6b70;--face:#ffffff;--rim:#1d1d1f;--tick:#1d1d1f;--hand:#1d1d1f;--sec:#e5484d;--gmt:#f08c00;--bezel:#e2e3e0}
+html[data-theme="dark"]{--bg:#0f1115;--fg:#eef0f3;--muted:#9aa0a9;--face:#171a21;--rim:#cfd3da;--tick:#cfd3da;--hand:#eef0f3;--sec:#ff6b6b;--gmt:#ffa94d;--bezel:#2b2f38}
+.tools{position:fixed;top:14px;right:14px;display:flex;gap:8px;z-index:2}
+.theme{font:inherit;font-size:13px;color:var(--fg);background:var(--face);border:1px solid var(--rim);border-radius:8px;padding:6px 12px;cursor:pointer;z-index:2}
 .dial{touch-action:none}
 .glab{fill:var(--gmt);font-size:12px;font-weight:700;text-anchor:middle;dominant-baseline:central}
 .hour{fill:var(--hand)}
@@ -75,6 +82,10 @@ select{
 </style>
 </head>
 <body>
+<div class="tools">
+  <button id="lumeBtn" class="theme" type="button">Lume: Off</button>
+  <button id="themeBtn" class="theme" type="button">Dark</button>
+</div>
 
 <svg class="dial" viewBox="-120 -120 240 240" role="img" aria-label="Analog clock with hour, minute, second and GMT hands, big date window at 3, 24-hour scale outside the dial">
   <!-- 24-hour GMT/UTC scale, outside the dial -->
@@ -103,16 +114,17 @@ select{
   <text class="brand" x="0" y="40" style="font-size:6px">CHRONOMETER</text>
 
   <!-- Stacking order, bottom to top: hour, GMT, minute, seconds -->
-  <rect id="hourHand" class="hour" x="-3" y="-50" width="6" height="50" rx="3"/>
+  <rect id="hourHand" class="hour lume" x="-3" y="-50" width="6" height="50" rx="3"/>
   <!-- Long slim GMT hand with arrow tip, reaching the 24-hour scale -->
   <g id="gmtHand">
     <path class="gmt" d="M-0.8 0 V-62 H-5 L0 -92 L5 -62 H0.8 V0 Z"/>
+    <path class="gmt lumefill lume" d="M-5 -62 L0 -92 L5 -62 Z"/>
   </g>
-  <rect id="minHand" class="minute" x="-2" y="-76" width="4" height="76" rx="2"/>
+  <rect id="minHand" class="minute lume" x="-2" y="-76" width="4" height="76" rx="2"/>
   <g id="secHand">
     <line class="sechand" x1="0" y1="18" x2="0" y2="-90"/>
     <rect class="secdot" x="-2.5" y="7" width="5" height="11" rx="1"/>
-    <circle class="secdot" cx="0" cy="-80" r="2.6"/>
+    <circle class="secdot lumefill lume" cx="0" cy="-80" r="2.6"/>
   </g>
   <circle class="cap" r="3.5"/>
   <circle class="secdot" r="1.3"/>
@@ -191,7 +203,7 @@ select{
     el('rect', {class:'hidx', x:-1.3, y:-88, width:2.6, height:8, transform:'rotate('+(n*30)+')'}, idx);
     if (n === 3) continue;
     const a = rad(n*30);
-    const t = el('text', {class:'num', x:(70*Math.sin(a)).toFixed(2), y:(-70*Math.cos(a)).toFixed(2)}, nums);
+    const t = el('text', {class:'num lumefill lume', x:(70*Math.sin(a)).toFixed(2), y:(-70*Math.cos(a)).toFixed(2)}, nums);
     t.textContent = n;
   }
 
@@ -203,7 +215,7 @@ select{
     if (h % 2 === 0){
       const x = (109*Math.sin(a)).toFixed(2), y = (-109*Math.cos(a)).toFixed(2);
       // Turn each number so its top points toward the centre of the dial
-      const t = el('text', {class:'glab', x:x, y:y, transform:'rotate('+(h*15)+' '+x+' '+y+')'}, gl);
+      const t = el('text', {class:'glab lumefill lume', x:x, y:y, transform:'rotate('+(h*15)+' '+x+' '+y+')'}, gl);
       t.textContent = (h === 0) ? '24' : String(h);
     } else {
       el('circle', {class:'gdot', cx:(109*Math.sin(a)).toFixed(2), cy:(-109*Math.cos(a)).toFixed(2), r:1.2}, gt);
@@ -380,6 +392,34 @@ select{
   bezelSel.addEventListener('change', () => {
     bezelDeg = -parseInt(bezelSel.value, 10) * 15;
     applyBezel();
+  });
+
+  // Light / dark toggle and a separate Lume toggle; both remember the choice
+  const themeBtn = $('themeBtn');
+  const lumeBtn = $('lumeBtn');
+  const root = document.documentElement;
+  const systemDark = () => window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const store = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  const load = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  function setTheme(t){
+    root.setAttribute('data-theme', t);
+    themeBtn.textContent = (t === 'dark') ? 'Light' : 'Dark';
+  }
+  function setLume(on){
+    if (on) root.setAttribute('data-lume', 'on'); else root.removeAttribute('data-lume');
+    lumeBtn.textContent = on ? 'Lume: On' : 'Lume: Off';
+  }
+  setTheme(load('clockTheme') || (systemDark() ? 'dark' : 'light'));
+  setLume(load('clockLume') === 'on');
+  themeBtn.addEventListener('click', () => {
+    const t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    store('clockTheme', t);
+    setTheme(t);
+  });
+  lumeBtn.addEventListener('click', () => {
+    const on = !root.hasAttribute('data-lume');
+    store('clockLume', on ? 'on' : 'off');
+    setLume(on);
   });
 
   checkServer();
