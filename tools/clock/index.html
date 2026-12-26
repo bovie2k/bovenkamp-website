@@ -8,13 +8,13 @@
 :root{
   --bg:#f4f4f2; --fg:#1d1d1f; --muted:#6b6b70;
   --face:#ffffff; --rim:#1d1d1f; --tick:#1d1d1f; --hand:#1d1d1f;
-  --sec:#e5484d; --gmt:#f08c00; --bezel:#e2e3e0;
+  --sec:#e5484d; --gmt:#f08c00; --bezel:#e2e3e0; --bzn:#111;
 }
 @media (prefers-color-scheme: dark){
   :root{
     --bg:#0f1115; --fg:#eef0f3; --muted:#9aa0a9;
     --face:#171a21; --rim:#cfd3da; --tick:#cfd3da; --hand:#eef0f3;
-    --sec:#ff6b6b; --gmt:#ffa94d; --bezel:#2b2f38;  }
+    --sec:#ff6b6b; --gmt:#ffa94d; --bezel:#c9ccd2;  }
 }
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
@@ -40,16 +40,18 @@ html[data-lume="on"] .lumefill{fill:var(--lumec)}
 .dtxt{fill:var(--fg);font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:central;font-variant-numeric:tabular-nums}
 .gring{fill:none;stroke:var(--gmt);stroke-width:.8;opacity:.6}
 .gtick{stroke:var(--gmt);stroke-width:.7}
-.gdot{fill:var(--gmt)}
+.gdot{fill:var(--bzn)}
+html[data-bezel="orange"]{--bzn:var(--gmt)}
+.mini{font:inherit;font-size:12px;color:var(--fg);background:var(--face);border:1px solid var(--rim);border-radius:6px;padding:2px 8px;margin-left:8px;cursor:pointer;vertical-align:middle}
 .bezelhit{fill:transparent}
 .bezelband{fill:none;stroke:var(--bezel);stroke-width:18}
 .bezeledge{fill:none;stroke:var(--rim);stroke-width:1.2}
 html[data-theme="light"]{--bg:#f4f4f2;--fg:#1d1d1f;--muted:#6b6b70;--face:#ffffff;--rim:#1d1d1f;--tick:#1d1d1f;--hand:#1d1d1f;--sec:#e5484d;--gmt:#f08c00;--bezel:#e2e3e0}
-html[data-theme="dark"]{--bg:#0f1115;--fg:#eef0f3;--muted:#9aa0a9;--face:#171a21;--rim:#cfd3da;--tick:#cfd3da;--hand:#eef0f3;--sec:#ff6b6b;--gmt:#ffa94d;--bezel:#2b2f38}
+html[data-theme="dark"]{--bg:#0f1115;--fg:#eef0f3;--muted:#9aa0a9;--face:#171a21;--rim:#cfd3da;--tick:#cfd3da;--hand:#eef0f3;--sec:#ff6b6b;--gmt:#ffa94d;--bezel:#c9ccd2}
 .tools{position:fixed;top:14px;right:14px;display:flex;gap:8px;z-index:2}
 .theme{font:inherit;font-size:13px;color:var(--fg);background:var(--face);border:1px solid var(--rim);border-radius:8px;padding:6px 12px;cursor:pointer;z-index:2}
 .dial{touch-action:none}
-.glab{fill:var(--gmt);font-size:12px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.glab{fill:var(--bzn);font-size:12px;font-weight:700;text-anchor:middle;dominant-baseline:central}
 .hour{fill:var(--hand)}
 .minute{fill:var(--hand)}
 .gmt{fill:var(--gmt)}
@@ -83,6 +85,7 @@ select{
 </head>
 <body>
 <div class="tools">
+  <button id="bzBtn" class="theme" type="button">GMT Bezel: Black</button>
   <button id="lumeBtn" class="theme" type="button">Lume: Off</button>
   <button id="themeBtn" class="theme" type="button">Dark</button>
 </div>
@@ -420,6 +423,19 @@ select{
     const on = !root.hasAttribute('data-lume');
     store('clockLume', on ? 'on' : 'off');
     setLume(on);
+  });
+
+  // GMT bezel numbers and dots: black by default, or orange
+  const bzBtn = $('bzBtn');
+  function setBezelColor(orange){
+    if (orange) root.setAttribute('data-bezel', 'orange'); else root.removeAttribute('data-bezel');
+    bzBtn.textContent = orange ? 'GMT Bezel: Orange' : 'GMT Bezel: Black';
+  }
+  setBezelColor(load('clockBezel') === 'orange');
+  bzBtn.addEventListener('click', () => {
+    const orange = !root.hasAttribute('data-bezel');
+    store('clockBezel', orange ? 'orange' : 'black');
+    setBezelColor(orange);
   });
 
   checkServer();
