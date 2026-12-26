@@ -30,10 +30,17 @@ h1{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
 .rim{fill:none;stroke:var(--rim);stroke-width:1.2;opacity:.4}
 .tick{stroke:var(--tick);stroke-width:.8}
 .hidx{fill:var(--tick)}
-html[data-theme="dark"][data-lume="on"]{--hand:#d9f8c4;--lumec:#d9f8c4}
+html[data-theme="dark"][data-lume="on"]{--hand:#aec69d;--lumec:#aec69d}
 html[data-theme="light"][data-lume="on"]{--hand:#8fd67a;--lumec:#8fd67a}
-html[data-lume="on"] .lume{filter:drop-shadow(0 0 2px rgba(150,230,110,.6))}
+html[data-lume="on"] .lume{filter:drop-shadow(0 0 2px rgba(150,230,110,.48))}
 html[data-lume="on"] .lumefill{fill:var(--lumec)}
+/* Dark + Lume: everything that isn't luminous fades out, like a watch in the dark */
+html[data-theme="dark"][data-lume="on"] :is(.tick,.hidx,.rim,.bezelband,.bezeledge,.dwin,.dtxt,.gtick,.gring,.gdot,.sechand,.secdot:not(.lume),.cap,.gmt:not(.lume),.brand){opacity:.12}
+html[data-theme="dark"][data-lume="on"] :is(.local,.date,.utc,#tz,#sync,.legend,.tzrow label,.panel a){opacity:.12}
+html[data-theme="dark"][data-lume="on"] .face{fill:#050608}
+/* Buttons and drop-downs fade too, but come back when hovered or focused so they can still be used */
+html[data-theme="dark"][data-lume="on"] :is(.theme,select){opacity:.4}
+html[data-theme="dark"][data-lume="on"] :is(.tools:hover, .tzrow:hover, select:focus, .theme:hover, select:hover) :is(.theme,select){opacity:1}
 .num{fill:var(--fg);font-size:12px;font-weight:600;text-anchor:middle;dominant-baseline:central}
 .dwin{fill:var(--face);stroke:var(--rim);stroke-width:1.4}
 .brand{fill:var(--fg);font-size:7.5px;font-weight:600;letter-spacing:1.4px;text-anchor:middle;dominant-baseline:central;opacity:.85}
