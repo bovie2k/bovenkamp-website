@@ -36,7 +36,9 @@ html[data-lume="on"] .lume{filter:drop-shadow(0 0 2px rgba(150,230,110,.48))}
 html[data-lume="on"] .lumefill{fill:var(--lumec)}
 /* Dark + Lume: everything that isn't luminous fades out, like a watch in the dark */
 html[data-theme="dark"][data-lume="on"] :is(.tick,.hidx,.rim,.bezelband,.bezeledge,.dwin,.dtxt,.gtick,.gring,.gdot,.sechand,.subface,.secdot:not(.lume),.hub,.subhub,.cap,.gmt:not(.lume),.brand){opacity:.12}
-html[data-theme="dark"][data-lume="on"] :is(.local,.date,.utc,#tz,#sync,.legend,.tzrow label,.panel a){opacity:.12}
+html[data-theme="dark"][data-lume="on"] :is(.local,.date,.utc,#tz,#sync,.legend span,.tzrow label,.panel a){opacity:.12}
+/* Help links stay readable in Dark Lume */
+html[data-theme="dark"][data-lume="on"] .helpLink{opacity:.85;color:#c9ccd2}
 html[data-theme="dark"][data-lume="on"] .face{fill:#050608}
 /* Buttons and drop-downs fade too, but come back when hovered or focused so they can still be used */
 html[data-theme="dark"][data-lume="on"] :is(.theme,select){opacity:.4}
@@ -297,8 +299,8 @@ select{
   <span><i class="sw" style="background:var(--fg)"></i>Hour &amp; minute</span> &nbsp;
   <span><i id="legSec" class="sw" style="background:var(--sec)"></i><span id="legSecTxt">Seconds</span></span> &nbsp;
   <span><i id="legGmt" class="sw" style="background:var(--gmt)"></i><span id="legGmtTxt">GMT/UTC</span></span>
-  <br><a href="guide/">How the hands, bezels and modes work</a>
-  <br><a href="#" id="resetLink">Reset to defaults</a>
+  <br><a class="helpLink" href="guide/">How the hands, bezels and modes work</a>
+  <br><a class="helpLink" href="#" id="resetLink">Reset to defaults</a>
 </div>
 </div>
 
