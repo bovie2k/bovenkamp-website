@@ -191,7 +191,7 @@ html[data-watch="movement"] .dial:not(.movement){visibility:hidden}
 html[data-clock="only"] .flipwrap{visibility:hidden;height:0;width:0;max-width:0;overflow:hidden;margin:0}
 html[data-clock="only"] body{column-gap:0}
 /* Small screens: Clock only does not centre the dial; it sits at the left edge under the toolbar */
-@media (max-width:600px){ html[data-clock="only"] body{align-items:flex-start} html[data-clock="only"] .dial{margin:0} html[data-clock="only"] .tools{top:64px} }
+@media (max-width:600px){ html[data-clock="only"] body{align-items:center;justify-content:flex-start;padding-top:64px} html[data-clock="only"] .tools{position:static;margin-bottom:16px} }
 .mvPlate{fill:var(--face);stroke:var(--rim);stroke-width:2}
 .mvRing{fill:none;stroke:var(--rim);stroke-width:.8;opacity:.35}
 .mvBrass{fill:#b8923d;stroke:#6b5222;stroke-width:1}
