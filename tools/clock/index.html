@@ -36,7 +36,7 @@ html[data-theme="light"][data-lume="on"]{--hand:#8fd67a;--lumec:#8fd67a}
 html[data-lume="on"] .lume{filter:drop-shadow(0 0 2px rgba(150,230,110,.48))}
 html[data-lume="on"] .lumefill{fill:var(--lumec)}
 /* Dark + Lume: everything that isn't luminous fades out, like a watch in the dark */
-html[data-theme="dark"][data-lume="on"] :is(.tick,.hidx,.rim,.bezelband,.bezeledge,.dwin,.dtxt,.gtick,.gring,.gdot,.sechand,.subface,.secdot:not(.lume),.hub,.subhub,.cap,.gmt:not(.lume),.brand){opacity:.12}
+html[data-theme="dark"][data-lume="on"] :is(.tick,.hidx,.rim,.bezelband,.bezeledge,.dwin,.mwin,.dtxt,.gtick,.gring,.gdot,.sechand,.subface,.secdot:not(.lume),.hub,.subhub,.cap,.gmt:not(.lume),.brand){opacity:.12}
 html[data-theme="dark"][data-lume="on"] :is(.local,.date,.utc,#tz,#sync,.legend span,.tzrow label,.panel a){opacity:.12}
 /* Help links stay readable in Dark Lume */
 html[data-theme="dark"][data-lume="on"] .helpLink{opacity:.85;color:#c9ccd2}
@@ -64,8 +64,7 @@ html[data-sec="subdial"] .hub{fill:var(--hand)}
 html[data-bezel="off"] #diveTicks,
 html[data-bezel="off"] #diveLabels{display:inline}
 html[data-bezel="off"] #gmtTicks,
-html[data-bezel="off"] #gmtLabels,
-html[data-bezel="off"] #gmtHand{display:none}
+html[data-bezel="off"] #gmtLabels{display:none}
 /* GMT off: the offset dropdown is removed because the bezel is no longer a GMT bezel */
 html[data-bezel="off"] #bezelSel,
 html[data-bezel="off"] label[for="bezelSel"],
@@ -74,20 +73,20 @@ html[data-bezel="none"] label[for="bezelSel"]{display:none}
 /* Tachymeter: its own scale replaces the GMT and dive scales; no hour-offset dropdown */
 #tachoBezel{display:none}
 html[data-bezel="tacho"] #tachoBezel{display:inline}
-html[data-bezel="tacho"] :is(#gmtTicks,#gmtLabels,#diveTicks,#diveLabels,#gmtHand){display:none}
+html[data-bezel="tacho"] :is(#gmtTicks,#gmtLabels,#diveTicks,#diveLabels){display:none}
 html[data-bezel="tacho"] #bezelSel,
 html[data-bezel="tacho"] label[for="bezelSel"]{display:none}
 /* Chronograph: three subdials at 3, 6 and 9; date and seconds subdial hidden; pushers at 2 and 4 */
 #chronoSubs{display:none}
-html[data-bezel="tacho"] #chronoSubs{display:inline}
-html[data-bezel="tacho"][data-sec] #subdial{display:none}
+html[data-comp="tacho"] #chronoSubs{display:inline}
+html[data-comp="tacho"][data-sec] #subdial{display:none}
 /* Chronograph: date window moves from 3 to 6, over the 12-hour counter */
-html[data-bezel="tacho"] :is(.dwin,.dwinBack,#dateTxt){transform:translate(-58px,70px)}
+html[data-comp="tacho"] :is(.dwin,.dwinBack,#dateTxt,#dayTxt){transform:translate(-58px,70px)}
 /* Opaque backing so the numeral under the date doesn't show through when Lume dims the window */
 .dwinBack{fill:none}
 html[data-theme="dark"][data-lume="on"] .dwinBack{fill:#050608}
 #pushers{display:none}
-html[data-bezel="tacho"] #pushers{display:inline}
+html[data-comp="tacho"] #pushers{display:inline}
 .pusher{fill:var(--rim);cursor:pointer}
 .pusher:active{opacity:.6}
 .chronoHand{stroke:var(--hand);stroke-width:1.4;stroke-linecap:round}
@@ -95,26 +94,41 @@ html[data-bezel="tacho"] #pushers{display:inline}
 /* The 3 numeral is hidden under the date window; show it when the date is off or in Chronograph mode */
 .num3{display:none}
 html[data-date="off"] .num3,
-html[data-bezel="tacho"] .num3{display:inline}
+html[data-comp="tacho"] .num3{display:inline}
 /* Clock only: centre the dial, hide readouts and other controls; the toggle stays top right */
-html[data-clock="only"] .tools > :not(#clockOnlyBtn){display:none}
 html[data-clock="only"] .tools{position:fixed;top:calc(env(safe-area-inset-top) + 14px);right:14px;margin-bottom:0;z-index:3}
 html[data-clock="only"] .panel{display:none}
 html[data-clock="only"] body{justify-content:center}
 /* Phone: keep the top controls two to a row so the whole bar fits */
 @media (max-width:600px){
   .tools{gap:6px}
-  .tools select,.tools .theme{font-size:14px;max-width:46vw;padding:4px 8px}
+  .opts select,.opts .theme,.tools select{font-size:14px;max-width:46vw;padding:4px 8px}
 }
+/* Annual calendar: date at 3 and a month window at 9 (the 9 numeral is replaced by it) */
+.mwin{fill:var(--face);stroke:var(--rim);stroke-width:1.4}
+#monthTxt,#yearTxt{display:none}
+.mwin{display:none}
+html[data-comp="annual"] :is(.mwin,#monthTxt,#yearTxt){display:inline}
+html[data-comp="annual"] :is(.num9,.num6){display:none}
+/* With the seconds subdial at 9, the month window moves up above the day window */
+html[data-comp="annual"][data-sec="subdial"] :is(#monthWin,#monthTxt){transform:translate(87px,-24px)}
+/* Day of the week shows only on the annual calendar (and only while the date is on) */
+.dayWin,#dayTxt{display:none}
+/* The annual calendar always shows its date and day, so the Date menu is hidden there */
+html[data-comp="annual"][data-date] :is(.dwin,.dwinBack,#dateTxt,.dayWin,#dayTxt){display:inline}
+html[data-comp="annual"] #dateSel{display:none}
+/* GMT: None hides the GMT hand (the bezel stays) */
+html[data-gmt="off"] #gmtHand{display:none}
+#moonG{display:none}
+html[data-comp="annual"] #moonG{display:inline}
 /* Date window on/off */
-html[data-date="off"] :is(.dwin,.dwinBack,#dateTxt){display:none}
+html[data-date="off"] :is(.dwin,.dwinBack,#dateTxt,#dayTxt){display:none}
 /* No bezel: the rotating bezel and its scales are removed; the GMT hand stays */
-html[data-bezel="none"] #bezel,
-html[data-bezel="none"] #gmtHand{display:none}
+html[data-bezel="none"] #bezel{display:none}
 .diveOnly{display:none}
 html[data-bezel="off"] .diveOnly{display:inline-block}
 /* GMT: Black hand — the GMT hand takes the hour-hand color */
-html[data-bezel="blackhand"] .gmt{fill:var(--hand)}
+html[data-gmt="black"] .gmt{fill:var(--hand)}
 .num{fill:var(--fg);font-size:12px;font-weight:600;text-anchor:middle;dominant-baseline:central}
 .dwin{fill:var(--face);stroke:var(--rim);stroke-width:1.4}
 .brand{fill:var(--fg);font-size:7.5px;font-weight:600;letter-spacing:1.4px;text-anchor:middle;dominant-baseline:central;opacity:.85}
@@ -151,8 +165,60 @@ select{
 }
 .legend{margin-top:20px;font-size:12px;color:var(--muted);line-height:1.6}
 .legend span{white-space:nowrap}
+#optLink{margin-top:14px}
 .sw{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:4px}
 .panel{display:flex;flex-direction:column;align-items:center}
+/* Options flip: the clock is the front; the settings are on the back, turned over like a watch case */
+.flipwrap{display:grid;justify-items:center}
+.flipinner{display:grid}
+.face{grid-area:1/1;transition:opacity .4s,visibility .4s}
+.front{display:flex;flex-direction:column;align-items:center}
+.back{display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden}
+html[data-flip="on"] .front{opacity:0;visibility:hidden}
+html[data-flip="on"] .back{opacity:1;visibility:visible}
+@media (prefers-reduced-motion: reduce){ .face{transition:none} }
+.opts{display:flex;flex-direction:column;gap:14px;min-width:240px}
+.optrow{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-size:13px;color:var(--muted);text-align:left}
+.optrow select{width:100%}
+/* Watch flip: the dial turns over to show the movement (drawn by script) */
+.watchWrap{display:grid;justify-items:center;align-items:center}
+.watchWrap > svg{grid-area:1/1}
+.movement{visibility:hidden}
+html[data-watch="movement"] .movement{visibility:visible}
+html[data-watch="movement"] .dial:not(.movement){visibility:hidden}
+/* Clock only: the readouts are hidden, so the clock sits alone in the middle */
+html[data-clock="only"] .flipwrap{display:none}
+.mvPlate{fill:var(--face);stroke:var(--rim);stroke-width:2}
+.mvRing{fill:none;stroke:var(--rim);stroke-width:.8;opacity:.35}
+.mvBrass{fill:#b8923d;stroke:#6b5222;stroke-width:1}
+.mvDisk{fill:#c9a54a}
+.mvTeeth{fill:none;stroke:#c9a54a;stroke-width:3.5}
+.mvHub{fill:var(--rim)}
+.mvBarrelOut{fill:var(--muted);stroke:var(--rim);stroke-width:1}
+.mvBarrel{fill:#b8923d}
+.mvSpring{fill:none;stroke:#6b5222;stroke-width:.8}
+.mvBalRim{fill:none;stroke:var(--fg);stroke-width:3}
+.mvBalIn{fill:none;stroke:var(--muted);stroke-width:.8}
+.mvSpoke{fill:none;stroke:var(--fg);stroke-width:2}
+.mvLabel{fill:var(--muted);font-size:5.5px;font-weight:600;letter-spacing:.8px;text-anchor:middle;dominant-baseline:central}
+.mvSteel{fill:#9aa0a8;stroke:#4a4f57;stroke-width:.8}
+.mvScrew{fill:#c8ccd2;stroke:#3d4249;stroke-width:.6}
+.mvScrewSlot{stroke:#2a2e35;stroke-width:.7}
+.mvJewel{fill:#8c2f6b;stroke:#d9a6c4;stroke-width:.5}
+.mvUnder{stroke:var(--rim);stroke-width:.4;opacity:.18}
+.mvBalRim{fill:none;stroke:#b8923d;stroke-width:3}
+.mvBalIn{fill:none;stroke:#6b5222;stroke-width:.6}
+.mvBalSpoke{stroke:#b8923d;stroke-width:2.2}
+.mvBalHub{fill:#c9a54a;stroke:#6b5222;stroke-width:.5}
+.mvPerlDot{fill:var(--rim);opacity:.16}
+.mvBlack{fill:#0c0e11;opacity:.1}
+.mvCotes{fill:none;stroke:none}
+.mvCotes{fill:url(#mvCotes)}
+.mvCotesLine{stroke:var(--rim);stroke-width:1.1;opacity:.45}
+.mvSteel{fill:#9aa0a8;stroke:#e4e8ee;stroke-width:1.2}
+.mvScrew{fill:#23272d;stroke:#6b7078;stroke-width:.6}
+.mvScrewSlot{stroke:#9aa0a8;stroke-width:.7}
+.mvRotorText{fill:#3a2a10;font-size:7.5px;font-family:Georgia,serif;font-weight:700;letter-spacing:1.4px}
 @media (min-width:900px){
   body{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:64px;padding:32px}
   h1{width:100%;margin:0 0 8px}
@@ -167,24 +233,7 @@ select{
 </head>
 <body>
 <div class="tools">
-  <select id="gmtSel" class="theme" aria-label="GMT bezel">
-    <option value="black">GMT: Black</option>
-    <option value="orange">GMT: Orange</option>
-    <option value="blackhand">GMT: Black hand</option>
-    <option value="tacho">Chronograph</option>
-    <option value="off">60 Min Dive Bezel</option>
-    <option value="none">No bezel</option>
-  </select>
-  <select id="secSel" class="theme" aria-label="Seconds hand">
-    <option value="red">Seconds: Red</option>
-    <option value="black">Seconds: Black</option>
-    <option value="off">Seconds: Off</option>
-    <option value="subdial">Seconds: Subdial at 9</option>
-  </select>
-  <select id="dateSel" class="theme" aria-label="Date window">
-    <option value="on">Date: On</option>
-    <option value="off">Date: Off</option>
-  </select>
+  <button id="flipWatchBtn" class="theme" type="button">Flip</button>
   <select id="themeSel" class="theme" aria-label="Theme">
     <option value="light">Light</option>
     <option value="light-lume">Light Lume</option>
@@ -193,7 +242,7 @@ select{
   </select>
   <button id="clockOnlyBtn" class="theme" type="button">Clock only</button>
 </div>
-
+<div class="watchWrap" id="watchWrap">
 <svg class="dial" viewBox="-130 -130 260 260" role="img" aria-label="Analog clock with hour, minute, second and GMT hands, big date window at 3, 24-hour scale outside the dial">
   <!-- 24-hour GMT/UTC scale, outside the dial -->
   <g id="bezel" style="cursor:grab">
@@ -239,6 +288,20 @@ select{
   <rect class="dwinBack" x="44" y="-9" width="28" height="18" rx="2"/>
   <rect class="dwin" x="44" y="-9" width="28" height="18" rx="2"/>
   <text id="dateTxt" class="dtxt" x="58" y="0.5"></text>
+  <!-- Day of the week, in its own window right beside the date -->
+  <rect class="dwin dayWin" x="16" y="-9" width="26" height="18" rx="2"/>
+  <text id="dayTxt" class="dtxt" x="29" y="0.5" style="font-size:8px"></text>
+  <!-- Annual calendar: month window at 9 (shown only in that mode) -->
+  <rect id="monthWin" class="mwin" x="-72" y="-9" width="28" height="18" rx="2"/>
+  <text id="monthTxt" class="dtxt" x="-58" y="0.5"></text>
+  <rect class="mwin" x="-19" y="51" width="38" height="18" rx="2"/>
+  <text id="yearTxt" class="dtxt" x="0" y="60.5" style="font-size:11px"></text>
+  <!-- Moon phase (annual calendar mode): a small disc above the centre -->
+  <g id="moonG" transform="translate(0 -22)">
+    <clipPath id="moonClip"><circle cx="0" cy="0" r="10"/></clipPath>
+    <circle cx="0" cy="0" r="10" fill="#d9dce2" stroke="var(--rim)" stroke-width=".6"/>
+    <g clip-path="url(#moonClip)"><circle id="moonShade" cx="0" cy="0" r="10" fill="var(--face)"/></g>
+  </g>
   <!-- Chronograph pushers: 2 o'clock start/stop, 4 o'clock reset -->
   <g id="pushers">
     <g transform="rotate(60)"><rect id="pushStart" class="pusher" x="-6" y="-129" width="12" height="12" rx="2"/></g>
@@ -260,7 +323,51 @@ select{
   <circle class="cap" r="3.5"/>
   <circle class="hub" r="1.3"/>
 </svg>
+<!-- The back of the watch: rotor, mainspring, gear train, escapement and balance (turned by script) -->
+<svg class="dial movement" viewBox="-130 -130 260 260" role="img" aria-label="Movement with rotor, mainspring, gear train, escapement and balance">
+  <defs>
+    <pattern id="mvPerlage" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle class="mvPerlDot" cx="1.6" cy="1.6" r=".6"/></pattern>
+    <pattern id="mvCotes" width="4.5" height="4.5" patternUnits="userSpaceOnUse" patternTransform="rotate(-25)"><line class="mvCotesLine" x1="0" y1="0" x2="0" y2="4.5"/></pattern>
+  </defs>
+  <circle class="mvPlate" r="118"/>
+  <circle class="mvPerlage" r="117" fill="url(#mvPerlage)"/>
+  <circle class="mvBlack" r="58" cx="-6" cy="30"/>
+  <circle class="mvRing" r="111"/>
+  <g class="mvUnderG"><line class="mvUnder" x1="30.0" y1="0.0" x2="108.0" y2="0.0"/><line class="mvUnder" x1="29.5" y1="5.2" x2="106.4" y2="18.8"/><line class="mvUnder" x1="28.2" y1="10.3" x2="101.5" y2="36.9"/><line class="mvUnder" x1="26.0" y1="15.0" x2="93.5" y2="54.0"/><line class="mvUnder" x1="23.0" y1="19.3" x2="82.7" y2="69.4"/><line class="mvUnder" x1="19.3" y1="23.0" x2="69.4" y2="82.7"/><line class="mvUnder" x1="15.0" y1="26.0" x2="54.0" y2="93.5"/><line class="mvUnder" x1="10.3" y1="28.2" x2="36.9" y2="101.5"/><line class="mvUnder" x1="5.2" y1="29.5" x2="18.8" y2="106.4"/><line class="mvUnder" x1="0.0" y1="30.0" x2="0.0" y2="108.0"/><line class="mvUnder" x1="-5.2" y1="29.5" x2="-18.8" y2="106.4"/><line class="mvUnder" x1="-10.3" y1="28.2" x2="-36.9" y2="101.5"/><line class="mvUnder" x1="-15.0" y1="26.0" x2="-54.0" y2="93.5"/><line class="mvUnder" x1="-19.3" y1="23.0" x2="-69.4" y2="82.7"/><line class="mvUnder" x1="-23.0" y1="19.3" x2="-82.7" y2="69.4"/><line class="mvUnder" x1="-26.0" y1="15.0" x2="-93.5" y2="54.0"/><line class="mvUnder" x1="-28.2" y1="10.3" x2="-101.5" y2="36.9"/><line class="mvUnder" x1="-29.5" y1="5.2" x2="-106.4" y2="18.8"/><line class="mvUnder" x1="-30.0" y1="0.0" x2="-108.0" y2="0.0"/><line class="mvUnder" x1="-29.5" y1="-5.2" x2="-106.4" y2="-18.8"/><line class="mvUnder" x1="-28.2" y1="-10.3" x2="-101.5" y2="-36.9"/><line class="mvUnder" x1="-26.0" y1="-15.0" x2="-93.5" y2="-54.0"/><line class="mvUnder" x1="-23.0" y1="-19.3" x2="-82.7" y2="-69.4"/><line class="mvUnder" x1="-19.3" y1="-23.0" x2="-69.4" y2="-82.7"/><line class="mvUnder" x1="-15.0" y1="-26.0" x2="-54.0" y2="-93.5"/><line class="mvUnder" x1="-10.3" y1="-28.2" x2="-36.9" y2="-101.5"/><line class="mvUnder" x1="-5.2" y1="-29.5" x2="-18.8" y2="-106.4"/><line class="mvUnder" x1="-0.0" y1="-30.0" x2="-0.0" y2="-108.0"/><line class="mvUnder" x1="5.2" y1="-29.5" x2="18.8" y2="-106.4"/><line class="mvUnder" x1="10.3" y1="-28.2" x2="36.9" y2="-101.5"/><line class="mvUnder" x1="15.0" y1="-26.0" x2="54.0" y2="-93.5"/><line class="mvUnder" x1="19.3" y1="-23.0" x2="69.4" y2="-82.7"/><line class="mvUnder" x1="23.0" y1="-19.3" x2="82.7" y2="-69.4"/><line class="mvUnder" x1="26.0" y1="-15.0" x2="93.5" y2="-54.0"/><line class="mvUnder" x1="28.2" y1="-10.3" x2="101.5" y2="-36.9"/><line class="mvUnder" x1="29.5" y1="-5.2" x2="106.4" y2="-18.8"/><circle class="mvUnder" r="70" fill="none"/><circle class="mvUnder" r="100" fill="none"/></g>
+  <g id="mvRotor"><path class="mvBrass" d="M0 -98 A98 98 0 0 1 0 98 L0 84 A84 84 0 0 0 0 -84 Z"/><path id="mvRotorArc" fill="none" d="M0 -91 A91 91 0 0 1 0 91"/><text class="mvRotorText"><textPath href="#mvRotorArc" startOffset="50%" text-anchor="middle">BOVENKAMP</textPath></text></g>
+  <circle class="mvBarrelOut" cx="-56" cy="0" r="30"/>
+  <circle class="mvBarrel" cx="-56" cy="0" r="23"/>
+  <circle class="mvSpring" cx="-56" cy="0" r="15"/>
+  <circle class="mvSpring" cx="-56" cy="0" r="7"/>
+  <path class="mvSteel" d="M-80 -36 Q-62 -48 -42 -38 L-46 -28 Q-62 -34 -76 -26 Z"/><path class="mvCotes" d="M-80 -36 Q-62 -48 -42 -38 L-46 -28 Q-62 -34 -76 -26 Z"/>
+  <g transform="translate(-68 -38) rotate(18)"><circle class="mvScrew" r="2.6"/><line class="mvScrewSlot" x1="-2" y1="0" x2="2" y2="0"/></g>
+  <g id="mvCentre"><circle class="mvDisk" r="10"/><circle class="mvTeeth" r="14" stroke-dasharray="1.83 1.83"/><circle class="mvHub" r="2.2"/></g>
+  <g id="mvThird"><circle class="mvDisk" cx="26" cy="0" r="10"/><circle class="mvTeeth" cx="26" cy="0" r="12" stroke-dasharray="2.36 2.36"/><circle class="mvHub" cx="26" cy="0" r="2.2"/></g>
+  <g id="mvFourth"><circle class="mvDisk" cx="26" cy="-24" r="10"/><circle class="mvTeeth" cx="26" cy="-24" r="12" stroke-dasharray="2.36 2.36"/><circle class="mvHub" cx="26" cy="-24" r="2.2"/></g>
+  <g id="mvEsc"><circle class="mvDisk" cx="0" cy="-26" r="10"/><circle class="mvTeeth" cx="0" cy="-26" r="14" stroke-dasharray="2.93 2.93"/><circle class="mvHub" cx="0" cy="-26" r="2.2"/></g>
+  <path class="mvSteel" d="M28 -46 Q46 -40 48 -26 L48 -6 L32 -6 Q27 -20 22 -32 Z"/><path class="mvCotes" d="M28 -46 Q46 -40 48 -26 L48 -6 L32 -6 Q27 -20 22 -32 Z"/>
+  <path class="mvSteel" d="M-26 -40 Q-12 -50 3 -43 L5 -30 L-24 -24 Z"/><path class="mvCotes" d="M-26 -40 Q-12 -50 3 -43 L5 -30 L-24 -24 Z"/>
+  <path class="mvSteel" d="M4 -46 L14 -54 L22 -36 L10 -30 Z"/><path class="mvCotes" d="M4 -46 L14 -54 L22 -36 L10 -30 Z"/>
+  <g transform="translate(41 -38) rotate(20)"><circle class="mvScrew" r="2.6"/><line class="mvScrewSlot" x1="-2" y1="0" x2="2" y2="0"/></g><g transform="translate(42 -12) rotate(75)"><circle class="mvScrew" r="2.6"/><line class="mvScrewSlot" x1="-2" y1="0" x2="2" y2="0"/></g><g transform="translate(-17 -38) rotate(10)"><circle class="mvScrew" r="2.6"/><line class="mvScrewSlot" x1="-2" y1="0" x2="2" y2="0"/></g><g transform="translate(12 -46) rotate(40)"><circle class="mvScrew" r="2.6"/><line class="mvScrewSlot" x1="-2" y1="0" x2="2" y2="0"/></g>
+  <g id="mvBal"><circle class="mvBalRim" cx="-14" cy="44" r="20"/><circle class="mvBalIn" cx="-14" cy="44" r="15"/><line class="mvBalSpoke" x1="-14" y1="44" x2="-1.3" y2="56.7"/><line class="mvBalSpoke" x1="-14" y1="44" x2="-26.7" y2="56.7"/><line class="mvBalSpoke" x1="-14" y1="44" x2="-26.7" y2="31.3"/><line class="mvBalSpoke" x1="-14" y1="44" x2="-1.3" y2="31.3"/><circle class="mvBalHub" cx="-14" cy="44" r="3"/></g>
+  <path class="mvSteel" d="M-40 50 Q-42 26 -22 20 Q-6 18 2 28 L-2 34 Q-10 28 -22 30 Q-32 34 -32 50 Z"/><path class="mvCotes" d="M-40 50 Q-42 26 -22 20 Q-6 18 2 28 L-2 34 Q-10 28 -22 30 Q-32 34 -32 50 Z"/>
+  <g transform="translate(-38 54) rotate(40)"><circle class="mvScrew" r="2.6"/><line class="mvScrewSlot" x1="-2" y1="0" x2="2" y2="0"/></g>
+  <g id="mvFork"><path class="mvSpoke" d="M-22 4 L-13 -16 M-22 4 L-14 24" fill="none"/><circle class="mvJewel" cx="-13" cy="-16" r="2.2"/><circle class="mvJewel" cx="-14" cy="24" r="2.2"/><circle class="mvHub" cx="-22" cy="4" r="2.5"/></g>
+  <line id="mvLink" class="mvSpoke" x1="0" y1="0" x2="0" y2="0"/>
+  <circle id="mvPin" class="mvHub" r="2.2" cx="0" cy="0"/>
+  <circle class="mvJewel" cx="0" cy="0" r="2.4"/>
+  <circle class="mvJewel" cx="26" cy="0" r="2.4"/>
+  <circle class="mvJewel" cx="26" cy="-24" r="2.4"/>
+  <circle class="mvJewel" cx="0" cy="-26" r="2.4"/>
+  <circle class="mvJewel" cx="-14" cy="44" r="2.4"/>
+  <g transform="translate(-78 -62) rotate(15)"><circle class="mvScrew" r="2.6"/><line class="mvScrewSlot" x1="-2" y1="0" x2="2" y2="0"/></g><g transform="translate(-96 20) rotate(60)"><circle class="mvScrew" r="2.6"/><line class="mvScrewSlot" x1="-2" y1="0" x2="2" y2="0"/></g><g transform="translate(-50 88) rotate(110)"><circle class="mvScrew" r="2.6"/><line class="mvScrewSlot" x1="-2" y1="0" x2="2" y2="0"/></g><g transform="translate(-6 -100) rotate(30)"><circle class="mvScrew" r="2.6"/><line class="mvScrewSlot" x1="-2" y1="0" x2="2" y2="0"/></g><g transform="translate(-88 -6) rotate(80)"><circle class="mvScrew" r="2.6"/><line class="mvScrewSlot" x1="-2" y1="0" x2="2" y2="0"/></g>
+  <circle class="mvHub" r="3"/>
+</svg>
+</div>
 
+<div class="flipwrap">
+<div class="flipinner">
+<div class="face front">
 <div class="panel">
 <div class="digital">
   <div class="local" id="local">--:--:--</div>
@@ -312,7 +419,48 @@ select{
   <span><i id="legSec" class="sw" style="background:var(--sec)"></i><span id="legSecTxt">Seconds</span></span> &nbsp;
   <span><i id="legGmt" class="sw" style="background:var(--gmt)"></i><span id="legGmtTxt">GMT/UTC</span></span>
   <br><a class="helpLink" href="guide/">How the hands, bezels and modes work</a>
-  <br><a class="helpLink" href="#" id="resetLink">Reset to defaults</a>
+  <br><button class="theme" type="button" id="optLink">Options</button>
+</div>
+</div>
+</div>
+<div class="face back">
+  <div class="opts">
+    <div class="optrow" id="bezelKindRow"><label for="bezelKindSel">Bezel</label>
+      <select id="bezelKindSel" class="theme" aria-label="Bezel">
+        <option value="gmtblack">GMT Black</option>
+        <option value="gmtorange">GMT Orange</option>
+        <option value="dive">Dive 60 Minutes</option>
+        <option value="tacho">Tachymeter</option>
+        <option value="none">None</option>
+      </select></div>
+    <div class="optrow" id="gmtStyleRow"><label for="gmtStyleSel">GMT</label>
+      <select id="gmtStyleSel" class="theme" aria-label="GMT style">
+        <option value="orange">Orange</option>
+        <option value="black">Black</option>
+        <option value="off">None</option>
+      </select></div>
+    <div class="optrow"><label for="secSel">Seconds</label>
+      <select id="secSel" class="theme" aria-label="Seconds hand">
+        <option value="red">Seconds: Red</option>
+        <option value="black">Seconds: Black</option>
+        <option value="off">Seconds: Off</option>
+        <option value="subdial">Seconds: Subdial at 9</option>
+      </select></div>
+    <div class="optrow" id="compRow"><label for="compSel">Complications</label>
+      <select id="compSel" class="theme" aria-label="Complications">
+        <option value="none">None</option>
+        <option value="annual">Annual Calendar</option>
+        <option value="tacho">Chronograph</option>
+      </select></div>
+    <div class="optrow"><label for="dateSel">Date</label>
+      <select id="dateSel" class="theme" aria-label="Date window">
+        <option value="on">Date: On</option>
+        <option value="off">Date: Off</option>
+      </select></div>
+    <div class="optrow"><a class="helpLink" href="#" id="resetLink">Reset to defaults</a></div>
+    <div class="optrow"><button class="theme" type="button" id="doneLink">Done</button></div>
+  </div>
+</div>
 </div>
 </div>
 
@@ -341,7 +489,7 @@ select{
   for (let n = 1; n <= 12; n++){
     el('rect', {class:'hidx', x:-1.3, y:-88, width:2.6, height:8, transform:'rotate('+(n*30)+')'}, idx);
     const a = rad(n*30);
-    const t = el('text', {class:'num lumefill lume' + (n === 3 ? ' num3' : ''), x:(70*Math.sin(a)).toFixed(2), y:(-70*Math.cos(a)).toFixed(2)}, nums);
+    const t = el('text', {class:'num lumefill lume' + (n === 3 ? ' num3' : '') + (n === 9 ? ' num9' : '') + (n === 6 ? ' num6' : ''), x:(70*Math.sin(a)).toFixed(2), y:(-70*Math.cos(a)).toFixed(2)}, nums);
     t.textContent = n;
   }
 
@@ -403,6 +551,15 @@ select{
     $('tz').textContent = zone === 'local' ? 'This device: ' + Intl.DateTimeFormat().resolvedOptions().timeZone : zone;
     if (p.day !== lastDay){
       dateTxt.textContent = p.day;
+      const zopt = zone === 'local' ? undefined : zone;
+      $('dayTxt').textContent = new Intl.DateTimeFormat('en-US', {timeZone: zopt, weekday: 'short'}).format(d).toUpperCase();
+      $('monthTxt').textContent = new Intl.DateTimeFormat('en-US', {timeZone: zopt, month: 'short'}).format(d).toUpperCase();
+      $('yearTxt').textContent = new Intl.DateTimeFormat('en-US', {timeZone: zopt, year: 'numeric'}).format(d);
+      // Moon phase: days since a known new moon (6 Jan 2000) over the synodic month
+      const SYN = 29.530588853, REF = Date.UTC(2000, 0, 6, 18, 14);
+      const age = (((d.getTime() - REF) / 86400000) % SYN + SYN) % SYN;
+      const lit = (1 - Math.cos(2 * Math.PI * age / SYN)) / 2;   // 0 = new, 1 = full
+      $('moonShade').setAttribute('cx', (20 * lit).toFixed(2));
       lastDay = p.day;
     }
   }
@@ -435,7 +592,7 @@ select{
     const utcMin = now.getUTCMinutes() + (now.getUTCSeconds() + ms / 1000) / 60;
     const utcH = now.getUTCHours() + utcMin / 60;
 
-    const chronoOn = root.getAttribute('data-bezel') === 'tacho';
+    const chronoOn = root.getAttribute('data-comp') === 'tacho';
     const cms = chronoMs();
     rot(secHand, chronoOn ? (cms / 1000 % 60) * 6 : s * 6);   // chronograph seconds hand while in this mode
     rot(cSmall, s * 6);
@@ -605,10 +762,85 @@ select{
     setClockOnly(on);
   });
 
+  // Options: turn the clock over to show every setting on its back (not remembered; starts on the front)
+  function setFlip(on){ root.setAttribute('data-flip', on ? 'on' : 'off'); }
+  setFlip(false);
+  $('optLink').addEventListener('click', e => { e.preventDefault(); setFlip(true); });
+  $('doneLink').addEventListener('click', e => { e.preventDefault(); setFlip(false); });
+
+  // Flip button: turns the watch over to show the movement. The dial squeezes shut, the face swaps, and it opens again.
+  const watchWrap = $('watchWrap');
+  const mv = { rotor: $('mvRotor'), centre: $('mvCentre'), third: $('mvThird'), fourth: $('mvFourth'), esc: $('mvEsc'), bal: $('mvBal'), fork: $('mvFork'), link: $('mvLink'), pin: $('mvPin') };
+  let watchMode = 'dial', mvRaf = null;
+  let rotorAngle = 0, rotorDrag = false, lastT = null;
+  const spin = (g, a, cx, cy) => g.setAttribute('transform', 'rotate(' + a.toFixed(2) + ' ' + cx + ' ' + cy + ')');
+  function movementLoop(t){
+    const s = t / 1000;
+    const dt = lastT === null ? 0 : (t - lastT) / 1000;
+    lastT = t;
+    const tick = Math.floor(s * 4);                         // escapement: four ticks a second
+    // The rotor stays still until you drag it; it only moves with your hand
+    spin(mv.rotor, rotorAngle, 0, 0);
+    spin(mv.centre, (s * 6) % 360, 0, 0);                 // centre wheel: one turn a minute
+    spin(mv.third, -((s * 6) * 4) % 360, 26, 0);           // third wheel: four times faster, reversed
+    spin(mv.fourth, ((s * 6) * 12) % 360, 26, -24);          // fourth wheel: three times faster again, reversed
+    spin(mv.esc, -((s * 96) % 360), 0, -26);               // escape wheel: fastest in the train and reversed; 24 degrees a tooth, four teeth a second
+    const a = 60 * Math.sin(2 * Math.PI * 2 * s);                    // balance rocks back and forth, about two swings a second                  // balance swings back and forth
+    spin(mv.bal, a, -14, 44);
+    const f = a * 14 / 60;                                         // fork is driven by the balance through the pin link
+    spin(mv.fork, f, -22, 4);
+    const ra = a * Math.PI / 180, rf = f * Math.PI / 180;
+    const px = -14 + 20 * Math.sin(ra), py = 44 - 20 * Math.cos(ra);   // impulse pin on the balance rim
+    const tx = -22 + (8 * Math.cos(rf) - 20 * Math.sin(rf)), ty = 4 + (8 * Math.sin(rf) + 20 * Math.cos(rf)); // fork tail, on the balance pin
+    mv.pin.setAttribute('cx', px.toFixed(2)); mv.pin.setAttribute('cy', py.toFixed(2));
+    mv.link.setAttribute('x1', tx.toFixed(2)); mv.link.setAttribute('y1', ty.toFixed(2));
+    mv.link.setAttribute('x2', px.toFixed(2)); mv.link.setAttribute('y2', py.toFixed(2));
+    mvRaf = requestAnimationFrame(movementLoop);
+  }
+  function setWatch(mode){
+    watchMode = mode;
+    root.setAttribute('data-watch', mode);
+    if (mode === 'movement'){ if (!mvRaf) mvRaf = requestAnimationFrame(movementLoop); }
+    else if (mvRaf){ cancelAnimationFrame(mvRaf); mvRaf = null; }
+  }
+  function flipWatch(){
+    watchWrap.style.transition = 'transform .3s ease-in';
+    watchWrap.style.transform = 'scaleX(0.02)';
+    setTimeout(() => {
+      setWatch(watchMode === 'dial' ? 'movement' : 'dial');
+      watchWrap.style.transition = 'transform .3s ease-out';
+      watchWrap.style.transform = 'scaleX(1)';
+    }, 300);
+  }
+  // Drag the rotor with the mouse or finger to turn it; once let go, it carries on turning
+  const mvSvg = mv.rotor.ownerSVGElement;
+  const angleOnMv = e => {
+    const r = mvSvg.getBoundingClientRect();
+    return Math.atan2(e.clientX - (r.left + r.width / 2), -(e.clientY - (r.top + r.height / 2))) * 180 / Math.PI;
+  };
+  let dragStart = 0, dragBase = 0;
+  mv.rotor.style.cursor = 'grab';
+  mv.rotor.addEventListener('pointerdown', e => {
+    rotorDrag = true;
+    dragStart = angleOnMv(e);
+    dragBase = rotorAngle;
+    mv.rotor.setPointerCapture(e.pointerId);
+    mv.rotor.style.cursor = 'grabbing';
+  });
+  mv.rotor.addEventListener('pointermove', e => {
+    if (rotorDrag) rotorAngle = dragBase + (angleOnMv(e) - dragStart);
+  });
+  const endRotorDrag = () => { rotorDrag = false; mv.rotor.style.cursor = 'grab'; };
+  mv.rotor.addEventListener('pointerup', endRotorDrag);
+  mv.rotor.addEventListener('pointercancel', endRotorDrag);
+
+  setWatch('dial');
+  $('flipWatchBtn').addEventListener('click', flipWatch);
+
   // Reset to defaults: forget the saved display choices and reload
   $('resetLink').addEventListener('click', e => {
     e.preventDefault();
-    ['clockTheme', 'clockLume', 'clockBezel', 'clockSec', 'clockDate', 'clockOnly'].forEach(k => {
+    ['clockTheme', 'clockLume', 'clockBezel', 'clockComp', 'clockBezelKind', 'clockGmt', 'clockSec', 'clockDate', 'clockOnly'].forEach(k => {
       try { localStorage.removeItem(k); } catch (err) {}
     });
     location.reload();
@@ -652,11 +884,11 @@ select{
       sw.style.boxShadow = 'none';
       st.textContent = 'Seconds';
     }
-    if (bz === 'off' || bz === 'none' || bz === 'tacho'){
+    if (root.getAttribute('data-gmt') === 'off'){
       gw.style.background = 'transparent'; gw.style.boxShadow = 'inset 0 0 0 1px var(--muted)';
       gt.textContent = 'GMT/UTC (off)';
     } else {
-      gw.style.background = (bz === 'blackhand') ? 'var(--fg)' : 'var(--gmt)';
+      gw.style.background = (root.getAttribute('data-gmt') === 'black') ? 'var(--fg)' : 'var(--gmt)';
       gw.style.boxShadow = 'none';
       gt.textContent = 'GMT/UTC';
     }
@@ -728,21 +960,55 @@ select{
     t.textContent = String(v);
   }
 
-  // GMT bezel: black, orange, or off (60-minute dive bezel)
-  const gmtSel = $('gmtSel');
+  // Bezel, GMT colour and complications: three dropdowns that together set the dial's mode
+  const bezelKindSel = $('bezelKindSel'), gmtStyleSel = $('gmtStyleSel'), compSel = $('compSel');
+  const bezelKindRow = $('bezelKindRow'), gmtStyleRow = $('gmtStyleRow'), compRow = $('compRow');
   function setGmt(v){
     root.setAttribute('data-bezel', v);
-    gmtSel.value = v;
-    // Tachymeter (chronograph): CHRONOMETER sits under BOVENKAMP at 12; otherwise at 6
-    $('chronoText').setAttribute('y', v === 'tacho' ? '-34' : '40');
+    // Chronograph subdials sit at 6, so CHRONOMETER moves up under BOVENKAMP at 12
+    $('chronoText').setAttribute('y', root.getAttribute('data-comp') === 'tacho' ? '-34' : '40');
     if (v === 'off'){ bezelDeg = 0; applyBezel(); bezelSel.value = '0'; }
     syncLegend();
   }
-  setGmt(load('clockBezel') || 'black');
-  gmtSel.addEventListener('change', () => {
-    store('clockBezel', gmtSel.value);
-    setGmt(gmtSel.value);
+  function applyOptions(){
+    const comp = compSel.value, kind = bezelKindSel.value, gs = gmtStyleSel.value;
+    const v = kind === 'gmtblack' ? 'black' : kind === 'gmtorange' ? 'orange' : kind === 'dive' ? 'off' : kind === 'tacho' ? 'tacho' : 'none';
+    root.setAttribute('data-gmt', gs);   // GMT hand: orange, black or off
+    store('clockComp', comp);
+    store('clockBezelKind', kind);
+    store('clockGmt', gmtStyleSel.value);
+    root.setAttribute('data-comp', comp);   // Chronograph complication: subdials, pushers and moved date
+    setGmt(v);
+  }
+  // Older saved choices are mapped to the current names
+  const kindSaved = load('clockBezelKind'), gmtSaved = load('clockGmt');
+  bezelKindSel.value = ['gmtblack','gmtorange','dive','tacho','none'].includes(kindSaved) ? kindSaved : 'gmtblack';
+  gmtStyleSel.value = ['orange','black','off'].includes(gmtSaved) ? gmtSaved : 'orange';
+  compSel.value = load('clockComp') || 'none';
+  applyOptions();
+  bezelKindSel.addEventListener('change', applyOptions);
+  gmtStyleSel.addEventListener('change', applyOptions);
+  // Chronograph: defaults to the Tachymeter bezel and the red seconds hand; the Subdial option is removed
+  // while Chronograph is on, because the chronograph subdials take that place
+  const subOpt = secSel.querySelector('option[value="subdial"]');
+  function syncChrono(){
+    if (compSel.value === 'tacho'){
+      if (subOpt.parentNode) subOpt.remove();
+      if (secSel.value === 'subdial') setSec('red');
+    } else if (!subOpt.parentNode){
+      secSel.appendChild(subOpt);
+    }
+  }
+  compSel.addEventListener('change', () => {
+    if (compSel.value === 'tacho'){
+      bezelKindSel.value = 'tacho';
+      setSec('red');
+      store('clockSec', 'red');
+    }
+    syncChrono();
+    applyOptions();
   });
+  syncChrono();
 
   checkServer();
   setInterval(checkServer, 10 * 60 * 1000);
