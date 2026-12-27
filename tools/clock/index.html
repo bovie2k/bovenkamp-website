@@ -95,6 +95,16 @@ html[data-bezel="tacho"] #pushers{display:inline}
 .num3{display:none}
 html[data-date="off"] .num3,
 html[data-bezel="tacho"] .num3{display:inline}
+/* Clock only: centre the dial, hide readouts and other controls; the toggle stays top right */
+html[data-clock="only"] .tools > :not(#clockOnlyBtn){display:none}
+html[data-clock="only"] .tools{position:fixed;top:calc(env(safe-area-inset-top) + 14px);right:14px;margin-bottom:0;z-index:3}
+html[data-clock="only"] .panel{display:none}
+html[data-clock="only"] body{justify-content:center}
+/* Phone: keep the top controls two to a row so the whole bar fits */
+@media (max-width:600px){
+  .tools{gap:6px}
+  .tools select,.tools .theme{font-size:14px;max-width:46vw;padding:4px 8px}
+}
 /* Date window on/off */
 html[data-date="off"] :is(.dwin,.dwinBack,#dateTxt){display:none}
 /* No bezel: the rotating bezel and its scales are removed; the GMT hand stays */
@@ -180,6 +190,7 @@ select{
     <option value="dark">Dark</option>
     <option value="dark-lume">Dark Lume</option>
   </select>
+  <button id="clockOnlyBtn" class="theme" type="button">Clock only</button>
 </div>
 
 <svg class="dial" viewBox="-130 -130 260 260" role="img" aria-label="Analog clock with hour, minute, second and GMT hands, big date window at 3, 24-hour scale outside the dial">
@@ -580,10 +591,23 @@ select{
     setThemeMode(v);
   });
 
+  // Clock only: hide the readouts and extra controls; the toggle stays in the corner
+  const clockOnlyBtn = $('clockOnlyBtn');
+  function setClockOnly(on){
+    root.setAttribute('data-clock', on ? 'only' : 'full');
+    clockOnlyBtn.textContent = on ? 'Show details' : 'Clock only';
+  }
+  setClockOnly(load('clockOnly') === 'on');
+  clockOnlyBtn.addEventListener('click', () => {
+    const on = root.getAttribute('data-clock') !== 'only';
+    store('clockOnly', on ? 'on' : 'off');
+    setClockOnly(on);
+  });
+
   // Reset to defaults: forget the saved display choices and reload
   $('resetLink').addEventListener('click', e => {
     e.preventDefault();
-    ['clockTheme', 'clockLume', 'clockBezel', 'clockSec', 'clockDate'].forEach(k => {
+    ['clockTheme', 'clockLume', 'clockBezel', 'clockSec', 'clockDate', 'clockOnly'].forEach(k => {
       try { localStorage.removeItem(k); } catch (err) {}
     });
     location.reload();
