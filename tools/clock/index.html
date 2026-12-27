@@ -102,6 +102,9 @@ html[data-clock="only"] body{justify-content:center}
 /* Clock only on a phone or in landscape: stack the page in one centred column so the dial cannot slide sideways */
 html[data-clock="only"] body{flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:center;column-gap:0;padding:24px}
 html[data-clock="only"] .dial{width:min(86vw,calc(100vh - 40px),470px)}
+html[data-clock="only"], html[data-clock="only"] body{overflow:hidden;width:100%;margin:0}
+/* Clock only: the page is a fixed full-screen box with the clock in its centre, so no phone layout can shift it */
+html[data-clock="only"] body{position:fixed;inset:0;display:grid;place-items:center;padding:0}
 /* Phone: keep the top controls two to a row so the whole bar fits */
 @media (max-width:600px){
   .tools{gap:6px}
@@ -757,6 +760,7 @@ html[data-clock="only"] .flipwrap{display:none}
   function setClockOnly(on){
     root.setAttribute('data-clock', on ? 'only' : 'full');
     clockOnlyBtn.textContent = on ? 'Show details' : 'Clock only';
+    if (on) { window.scrollTo(0, 0); }   // a phone can keep a sideways scroll from before, which pushes the clock off centre
   }
   setClockOnly(load('clockOnly') === 'on');
   clockOnlyBtn.addEventListener('click', () => {
