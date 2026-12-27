@@ -35,12 +35,66 @@ html[data-theme="light"][data-lume="on"]{--hand:#8fd67a;--lumec:#8fd67a}
 html[data-lume="on"] .lume{filter:drop-shadow(0 0 2px rgba(150,230,110,.48))}
 html[data-lume="on"] .lumefill{fill:var(--lumec)}
 /* Dark + Lume: everything that isn't luminous fades out, like a watch in the dark */
-html[data-theme="dark"][data-lume="on"] :is(.tick,.hidx,.rim,.bezelband,.bezeledge,.dwin,.dtxt,.gtick,.gring,.gdot,.sechand,.secdot:not(.lume),.cap,.gmt:not(.lume),.brand){opacity:.12}
+html[data-theme="dark"][data-lume="on"] :is(.tick,.hidx,.rim,.bezelband,.bezeledge,.dwin,.dtxt,.gtick,.gring,.gdot,.sechand,.subface,.secdot:not(.lume),.hub,.subhub,.cap,.gmt:not(.lume),.brand){opacity:.12}
 html[data-theme="dark"][data-lume="on"] :is(.local,.date,.utc,#tz,#sync,.legend,.tzrow label,.panel a){opacity:.12}
 html[data-theme="dark"][data-lume="on"] .face{fill:#050608}
 /* Buttons and drop-downs fade too, but come back when hovered or focused so they can still be used */
 html[data-theme="dark"][data-lume="on"] :is(.theme,select){opacity:.4}
 html[data-theme="dark"][data-lume="on"] :is(.tools:hover, .tzrow:hover, select:focus, .theme:hover, select:hover) :is(.theme,select){opacity:1}
+
+/* Seconds hand options */
+.subface{fill:var(--face);stroke:var(--rim);stroke-width:1}
+#subdial{display:none}
+html[data-sec="subdial"] #subdial{display:inline}
+html[data-sec="subdial"] #secHand,
+html[data-sec="off"] #secHand{display:none}
+html[data-sec="black"] .sechand{stroke:var(--fg)}
+html[data-sec="black"]:not([data-lume="on"]) .secdot{fill:var(--fg)}
+.hub{fill:var(--sec)}
+html[data-sec="off"] .hub,
+html[data-sec="black"] .hub,
+html[data-sec="subdial"] .hub{fill:var(--hand)}
+.subhub{fill:var(--hand)}
+#subSecRot .sechand{stroke:var(--hand)}
+/* GMT off: the bezel becomes a 60-minute dive bezel and the GMT hand is hidden */
+#diveTicks,#diveLabels{display:none}
+html[data-bezel="off"] #diveTicks,
+html[data-bezel="off"] #diveLabels{display:inline}
+html[data-bezel="off"] #gmtTicks,
+html[data-bezel="off"] #gmtLabels,
+html[data-bezel="off"] #gmtHand{display:none}
+/* GMT off: the offset dropdown is removed because the bezel is no longer a GMT bezel */
+html[data-bezel="off"] #bezelSel,
+html[data-bezel="off"] label[for="bezelSel"],
+html[data-bezel="none"] #bezelSel,
+html[data-bezel="none"] label[for="bezelSel"]{display:none}
+/* Tachymeter: its own scale replaces the GMT and dive scales; no hour-offset dropdown */
+#tachoBezel{display:none}
+html[data-bezel="tacho"] #tachoBezel{display:inline}
+html[data-bezel="tacho"] :is(#gmtTicks,#gmtLabels,#diveTicks,#diveLabels,#gmtHand){display:none}
+html[data-bezel="tacho"] #bezelSel,
+html[data-bezel="tacho"] label[for="bezelSel"]{display:none}
+/* Chronograph: three subdials at 3, 6 and 9; date and seconds subdial hidden; pushers at 2 and 4 */
+#chronoSubs{display:none}
+html[data-bezel="tacho"] #chronoSubs{display:inline}
+html[data-bezel="tacho"][data-sec] #subdial{display:none}
+/* Chronograph: date window moves from 3 to 6, over the 12-hour counter */
+html[data-bezel="tacho"] :is(.dwin,#dateTxt){transform:translate(-58px,70px)}
+#pushers{display:none}
+html[data-bezel="tacho"] #pushers{display:inline}
+.pusher{fill:var(--rim);cursor:pointer}
+.pusher:active{opacity:.6}
+.chronoHand{stroke:var(--hand);stroke-width:1.4;stroke-linecap:round}
+.subnum{fill:var(--fg);font-size:4.5px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+/* Date window on/off */
+html[data-date="off"] :is(.dwin,#dateTxt){display:none}
+/* No bezel: the rotating bezel and its scales are removed; the GMT hand stays */
+html[data-bezel="none"] #bezel,
+html[data-bezel="none"] #gmtHand{display:none}
+.diveOnly{display:none}
+html[data-bezel="off"] .diveOnly{display:inline-block}
+/* GMT: Black hand — the GMT hand takes the hour-hand color */
+html[data-bezel="blackhand"] .gmt{fill:var(--hand)}
 .num{fill:var(--fg);font-size:12px;font-weight:600;text-anchor:middle;dominant-baseline:central}
 .dwin{fill:var(--face);stroke:var(--rim);stroke-width:1.4}
 .brand{fill:var(--fg);font-size:7.5px;font-weight:600;letter-spacing:1.4px;text-anchor:middle;dominant-baseline:central;opacity:.85}
@@ -93,12 +147,33 @@ select{
 </head>
 <body>
 <div class="tools">
-  <button id="bzBtn" class="theme" type="button">GMT Bezel: Black</button>
-  <button id="lumeBtn" class="theme" type="button">Lume: Off</button>
-  <button id="themeBtn" class="theme" type="button">Dark</button>
+  <select id="gmtSel" class="theme" aria-label="GMT bezel">
+    <option value="black">GMT: Black</option>
+    <option value="orange">GMT: Orange</option>
+    <option value="blackhand">GMT: Black hand</option>
+    <option value="tacho">Chronograph</option>
+    <option value="off">60 Min Dive Bezel</option>
+    <option value="none">No bezel</option>
+  </select>
+  <select id="secSel" class="theme" aria-label="Seconds hand">
+    <option value="red">Seconds: Red</option>
+    <option value="black">Seconds: Black</option>
+    <option value="off">Seconds: Off</option>
+    <option value="subdial">Seconds: Subdial at 9</option>
+  </select>
+  <select id="dateSel" class="theme" aria-label="Date window">
+    <option value="on">Date: On</option>
+    <option value="off">Date: Off</option>
+  </select>
+  <select id="themeSel" class="theme" aria-label="Theme">
+    <option value="light">Light</option>
+    <option value="light-lume">Light Lume</option>
+    <option value="dark">Dark</option>
+    <option value="dark-lume">Dark Lume</option>
+  </select>
 </div>
 
-<svg class="dial" viewBox="-120 -120 240 240" role="img" aria-label="Analog clock with hour, minute, second and GMT hands, big date window at 3, 24-hour scale outside the dial">
+<svg class="dial" viewBox="-130 -130 260 260" role="img" aria-label="Analog clock with hour, minute, second and GMT hands, big date window at 3, 24-hour scale outside the dial">
   <!-- 24-hour GMT/UTC scale, outside the dial -->
   <g id="bezel" style="cursor:grab">
     <circle class="bezelhit" r="118"/>
@@ -107,6 +182,9 @@ select{
     <circle class="bezeledge" r="118"/>
     <g id="gmtTicks"></g>
     <g id="gmtLabels"></g>
+    <g id="diveTicks"></g>
+    <g id="diveLabels"></g>
+    <g id="tachoBezel"></g>
   </g>
 
   <circle class="rim" r="96"/>
@@ -117,13 +195,33 @@ select{
   <g id="numerals"></g>
 
   <!-- Big date window at 3 o'clock -->
-  <rect class="dwin" x="44" y="-9" width="28" height="18" rx="2"/>
-  <text id="dateTxt" class="dtxt" x="58" y="0.5"></text>
 
   <!-- Dial name, drawn beneath all the hands -->
   <text class="brand" x="0" y="-42" style="font-size:9.5px">BOVENKAMP</text>
-  <text class="brand" x="0" y="40" style="font-size:6px">CHRONOMETER</text>
+  <text id="chronoText" class="brand" x="0" y="40" style="font-size:6px">CHRONOMETER</text>
 
+  <!-- Seconds subdial at 9 o'clock (shown only in Subdial mode) -->
+  <g id="subdial">
+    <circle class="subface" cx="-36" cy="0" r="24"/>
+    <g transform="translate(-36 0)">
+      <g id="subTicks"></g>
+      <g id="subSecRot">
+        <line class="sechand" x1="0" y1="2" x2="0" y2="-20"/>
+      </g>
+    </g>
+    <circle class="subhub" cx="-36" cy="0" r="1.6"/>
+  </g>
+
+  <!-- Chronograph (Tachymeter mode): three subdials, built by script -->
+  <g id="chronoSubs"></g>
+  <!-- Date window: drawn after the chronograph subdials so it sits on top at 6 in that mode -->
+  <rect class="dwin" x="44" y="-9" width="28" height="18" rx="2"/>
+  <text id="dateTxt" class="dtxt" x="58" y="0.5"></text>
+  <!-- Chronograph pushers: 2 o'clock start/stop, 4 o'clock reset -->
+  <g id="pushers">
+    <g transform="rotate(60)"><rect id="pushStart" class="pusher" x="-6" y="-129" width="12" height="12" rx="2"/></g>
+    <g transform="rotate(120)"><rect id="pushReset" class="pusher" x="-6" y="-129" width="12" height="12" rx="2"/></g>
+  </g>
   <!-- Stacking order, bottom to top: hour, GMT, minute, seconds -->
   <rect id="hourHand" class="hour lume" x="-3" y="-50" width="6" height="50" rx="3"/>
   <!-- Long slim GMT hand with arrow tip, reaching the 24-hour scale -->
@@ -138,7 +236,7 @@ select{
     <circle class="secdot lumefill lume" cx="0" cy="-80" r="2.6"/>
   </g>
   <circle class="cap" r="3.5"/>
-  <circle class="secdot" r="1.3"/>
+  <circle class="hub" r="1.3"/>
 </svg>
 
 <div class="panel">
@@ -172,9 +270,15 @@ select{
       <option value="Pacific/Auckland">Auckland</option>
     </select>
   </div>
-  <div class="tzrow">
+  <div class="tzrow" id="bezelRow">
     <label for="bezelSel">GMT bezel</label>
     <select id="bezelSel"></select>
+    <label for="diveSel" class="diveOnly">Dive bezel</label>
+    <select id="diveSel" class="diveOnly">
+      <option value="">Choose</option>
+      <option value="now">Set to current minute</option>
+      <option value="reset">Reset to 0</option>
+    </select>
   </div>
 </div>
 
@@ -183,8 +287,10 @@ select{
 
 <div class="legend">
   <span><i class="sw" style="background:var(--fg)"></i>Hour &amp; minute</span> &nbsp;
-  <span><i class="sw" style="background:var(--sec)"></i>Seconds</span> &nbsp;
-  <span><i class="sw" style="background:var(--gmt)"></i>GMT/UTC</span>
+  <span><i id="legSec" class="sw" style="background:var(--sec)"></i><span id="legSecTxt">Seconds</span></span> &nbsp;
+  <span><i id="legGmt" class="sw" style="background:var(--gmt)"></i><span id="legGmtTxt">GMT/UTC</span></span>
+  <br><a href="guide/">How the hands, bezels and modes work</a>
+  <br><a href="#" id="resetLink">Reset to defaults</a>
 </div>
 </div>
 
@@ -308,7 +414,13 @@ select{
     const utcMin = now.getUTCMinutes() + (now.getUTCSeconds() + ms / 1000) / 60;
     const utcH = now.getUTCHours() + utcMin / 60;
 
-    rot(secHand, s * 6);
+    const chronoOn = root.getAttribute('data-bezel') === 'tacho';
+    const cms = chronoMs();
+    rot(secHand, chronoOn ? (cms / 1000 % 60) * 6 : s * 6);   // chronograph seconds hand while in this mode
+    rot(cSmall, s * 6);
+    rot(c30, Math.floor(cms / 60000) % 30 / 30 * 360);   // 30-minute counter jumps once a minute
+    rot(c12, (cms / 3600000 % 12) / 12 * 360);
+    rot(subSecRot, s * 6);
     rot(minHand, m * 6);
     rot(hourHand, h * 30);
     rot(gmtHand, utcH * 15);   // GMT/UTC hand: one turn per 24 hours, always UTC
@@ -374,13 +486,29 @@ select{
     let d = angleAt(e) - startAng;
     if (d > 180) d -= 360;
     if (d < -180) d += 360;
-    bezelDeg = startDeg + d;
+    if (root.getAttribute('data-bezel') === 'off'){
+      // 60 Min Dive Bezel: counterclockwise only, one full turn at most
+      bezelDeg = Math.min(bezelDeg, startDeg + d);
+    } else {
+      bezelDeg = startDeg + d;
+    }
     applyBezel();
   });
   function endDrag(){
     if (!dragging) return;
     dragging = false;
     bezel.style.cursor = 'grab';
+    if (root.getAttribute('data-bezel') === 'tacho'){
+      bezelDeg = Math.round(bezelDeg / 6) * 6;   // tachymeter turns both ways, snaps to 6 degrees
+      applyBezel();
+      return;
+    }
+    if (root.getAttribute('data-bezel') === 'off'){
+      const m = Math.round(bezelDeg / 6);         // dive bezel snaps to each minute
+      bezelDeg = Math.min(0, m * 6);
+      applyBezel();
+      return;
+    }
     const n = Math.round(bezelDeg / 15);          // snap to the nearest hour
     bezelDeg = n * 15;
     applyBezel();
@@ -405,45 +533,181 @@ select{
     applyBezel();
   });
 
+  // 60 Min Dive Bezel: set the zero mark under the minute hand, or reset to 0.
+  // Turning counterclockwise only, so "set" uses the (360 - 6m) turn back to the mark.
+  const diveSel = $('diveSel');
+  diveSel.addEventListener('change', () => {
+    const v = diveSel.value;
+    if (v === 'now'){
+      const now = new Date();
+      const p = zoneParts(now, zone);
+      const mins = p.m + (p.s + now.getMilliseconds() / 1000) / 60;   // exact minute hand position
+      bezelDeg = mins > 0 ? mins * 6 - 360 : 0;
+      applyBezel();
+    } else if (v === 'reset'){
+      bezelDeg = 0;
+      applyBezel();
+    }
+    diveSel.value = '';
+  });
+
   // Light / dark toggle and a separate Lume toggle; both remember the choice
-  const themeBtn = $('themeBtn');
-  const lumeBtn = $('lumeBtn');
+  const themeSel = $('themeSel');
   const root = document.documentElement;
   const systemDark = () => window.matchMedia('(prefers-color-scheme: dark)').matches;
   const store = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
   const load = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
-  function setTheme(t){
-    root.setAttribute('data-theme', t);
-    themeBtn.textContent = (t === 'dark') ? 'Light' : 'Dark';
+  // v is one of: light, light-lume, dark, dark-lume
+  function setThemeMode(v){
+    root.setAttribute('data-theme', v.indexOf('dark') === 0 ? 'dark' : 'light');
+    if (v.endsWith('-lume')) root.setAttribute('data-lume', 'on'); else root.removeAttribute('data-lume');
+    themeSel.value = v;
   }
-  function setLume(on){
-    if (on) root.setAttribute('data-lume', 'on'); else root.removeAttribute('data-lume');
-    lumeBtn.textContent = on ? 'Lume: On' : 'Lume: Off';
-  }
-  setTheme(load('clockTheme') || (systemDark() ? 'dark' : 'light'));
-  setLume(load('clockLume') === 'on');
-  themeBtn.addEventListener('click', () => {
-    const t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    store('clockTheme', t);
-    setTheme(t);
-  });
-  lumeBtn.addEventListener('click', () => {
-    const on = !root.hasAttribute('data-lume');
-    store('clockLume', on ? 'on' : 'off');
-    setLume(on);
+  setThemeMode((load('clockTheme') || (systemDark() ? 'dark' : 'light')) + (load('clockLume') === 'on' ? '-lume' : ''));
+  themeSel.addEventListener('change', () => {
+    const v = themeSel.value;
+    store('clockTheme', v.indexOf('dark') === 0 ? 'dark' : 'light');
+    store('clockLume', v.endsWith('-lume') ? 'on' : 'off');
+    setThemeMode(v);
   });
 
-  // GMT bezel numbers and dots: black by default, or orange
-  const bzBtn = $('bzBtn');
-  function setBezelColor(orange){
-    if (orange) root.setAttribute('data-bezel', 'orange'); else root.removeAttribute('data-bezel');
-    bzBtn.textContent = orange ? 'GMT Bezel: Orange' : 'GMT Bezel: Black';
+  // Reset to defaults: forget the saved display choices and reload
+  $('resetLink').addEventListener('click', e => {
+    e.preventDefault();
+    ['clockTheme', 'clockLume', 'clockBezel', 'clockSec', 'clockDate'].forEach(k => {
+      try { localStorage.removeItem(k); } catch (err) {}
+    });
+    location.reload();
+  });
+
+  // Date window: on or off; remembered
+  const dateSel = $('dateSel');
+  function setDate(v){
+    root.setAttribute('data-date', v);
+    dateSel.value = v;
   }
-  setBezelColor(load('clockBezel') === 'orange');
-  bzBtn.addEventListener('click', () => {
-    const orange = !root.hasAttribute('data-bezel');
-    store('clockBezel', orange ? 'orange' : 'black');
-    setBezelColor(orange);
+  setDate(load('clockDate') || 'on');
+  dateSel.addEventListener('change', () => {
+    store('clockDate', dateSel.value);
+    setDate(dateSel.value);
+  });
+
+  // Seconds: red, black, off, or a subdial at 9 o'clock
+  const secSel = $('secSel');
+  const subSecRot = $('subSecRot');
+  const subTicks = $('subTicks');
+  for (let i = 0; i < 60; i++){
+    el('line', {class:'tick', x1:0, y1:-19, x2:0, y2:(i % 5 === 0 ? -22 : -21), transform:'rotate('+(i*6)+')'}, subTicks);
+  }
+  function setSec(v){
+    root.setAttribute('data-sec', v);
+    secSel.value = v;
+    syncLegend();
+  }
+  // Legend swatches and labels follow the Seconds and GMT settings
+  function syncLegend(){
+    const sw = document.getElementById('legSec'), st = document.getElementById('legSecTxt');
+    const gw = document.getElementById('legGmt'), gt = document.getElementById('legGmtTxt');
+    const sec = root.getAttribute('data-sec') || 'red';
+    const bz = root.getAttribute('data-bezel') || 'black';
+    if (sec === 'off'){
+      sw.style.background = 'transparent'; sw.style.boxShadow = 'inset 0 0 0 1px var(--muted)';
+      st.textContent = 'Seconds (off)';
+    } else {
+      sw.style.background = (sec === 'red') ? 'var(--sec)' : 'var(--fg)';
+      sw.style.boxShadow = 'none';
+      st.textContent = 'Seconds';
+    }
+    if (bz === 'off' || bz === 'none' || bz === 'tacho'){
+      gw.style.background = 'transparent'; gw.style.boxShadow = 'inset 0 0 0 1px var(--muted)';
+      gt.textContent = 'GMT/UTC (off)';
+    } else {
+      gw.style.background = (bz === 'blackhand') ? 'var(--fg)' : 'var(--gmt)';
+      gw.style.boxShadow = 'none';
+      gt.textContent = 'GMT/UTC';
+    }
+  }
+  setSec(load('clockSec') || 'red');
+  secSel.addEventListener('change', () => {
+    store('clockSec', secSel.value);
+    setSec(secSel.value);
+  });
+
+  // 60-minute dive bezel, shown when GMT is off
+  const diveTicks = $('diveTicks'), diveLabels = $('diveLabels');
+  for (let i = 0; i < 60; i++){
+    const major = (i % 5 === 0);
+    el('line', {class:'tick', x1:0, y1:-101, x2:0, y2:(major ? -107 : -104), transform:'rotate('+(i*6)+')'}, diveTicks);
+  }
+  for (let i = 0; i < 12; i++){
+    const a = rad(i*30);
+    const x = (112*Math.sin(a)).toFixed(2), y = (-112*Math.cos(a)).toFixed(2);
+    const t = el('text', {class:'glab lumefill lume', x:x, y:y, transform:'rotate('+(i*30)+' '+x+' '+y+')'}, diveLabels);
+    t.textContent = (i === 0) ? '0' : String(i*5);
+  }
+
+  // Chronograph: three subdials (30-minute counter at 3, running seconds at 6, 12-hour counter at 9)
+  const chronoG = $('chronoSubs');
+  function subDial(cx, cy, r, ticks, labels){
+    const g = el('g', {transform:'translate('+cx+' '+cy+')'}, chronoG);
+    el('circle', {class:'subface', cx:0, cy:0, r:r}, g);
+    for (let i = 0; i < ticks; i++){
+      const len = (ticks === 60) ? (i % 5 === 0 ? 4 : 2) : 3;
+      el('line', {class:'tick', x1:0, y1:-(r-1), x2:0, y2:-(r-1-len), transform:'rotate('+(i*360/ticks).toFixed(2)+')'}, g);
+    }
+    for (const L of labels){
+      const a = rad(L.a), rr = r - 8;
+      el('text', {class:'subnum', x:(rr*Math.sin(a)).toFixed(2), y:(-rr*Math.cos(a)).toFixed(2)}, g).textContent = L.t;
+    }
+    const hand = el('g', {}, g);
+    el('line', {class:'chronoHand', x1:0, y1:3, x2:0, y2:-(r-3)}, hand);
+    el('circle', {class:'hub', cx:0, cy:0, r:1}, g);
+    return hand;
+  }
+  const c30 = subDial(40, 0, 24, 30, [{t:'10', a:120}, {t:'20', a:240}, {t:'30', a:0}]);          // 3 o'clock: 30-minute counter
+  const cSmall = subDial(-40, 0, 24, 60, [{t:'15', a:90}, {t:'30', a:180}, {t:'45', a:270}]);     // 9 o'clock: running seconds
+  const c12 = subDial(0, 40, 24, 12, [{t:'3', a:90}, {t:'6', a:180}, {t:'9', a:270}, {t:'12', a:0}]);  // 6 o'clock: 12-hour counter
+
+  // Stopwatch: start/stop at 2 o'clock, reset at 4 o'clock (reset only while stopped)
+  let chrono = { running: false, base: 0, t0: 0 };
+  function chronoMs(){ return chrono.base + (chrono.running ? performance.now() - chrono.t0 : 0); }
+  const pushStart = $('pushStart'), pushReset = $('pushReset');
+  pushStart.addEventListener('click', () => {
+    if (chrono.running){ chrono.base = chronoMs(); chrono.running = false; }
+    else { chrono.t0 = performance.now(); chrono.running = true; }
+    pushStart.style.fill = chrono.running ? 'var(--sec)' : '';
+  });
+  pushReset.addEventListener('click', () => { if (!chrono.running) chrono.base = 0; });
+
+  // Tachymeter bezel: scale is 3600 / speed seconds around the 60-second circle
+  const tachoG = $('tachoBezel');
+  for (let i = 0; i < 72; i++){
+    el('line', {class:'tick', x1:0, y1:-101, x2:0, y2:-104, transform:'rotate('+(i*5)+')'}, tachoG);
+  }
+  const TACHO = [60, 70, 80, 90, 100, 110, 120, 140, 160, 200, 300, 400];
+  for (const v of TACHO){
+    const deg = (21600 / v) % 360;               // seconds for 1 unit, as degrees of the 60 s circle
+    el('line', {class:'tick', x1:0, y1:-99, x2:0, y2:-107, transform:'rotate('+deg.toFixed(2)+')'}, tachoG);
+    const a = rad(deg);
+    const x = (111*Math.sin(a)).toFixed(2), y = (-111*Math.cos(a)).toFixed(2);
+    const t = el('text', {class:'glab', x:x, y:y, transform:'rotate('+deg.toFixed(2)+' '+x+' '+y+')'}, tachoG);
+    t.textContent = String(v);
+  }
+
+  // GMT bezel: black, orange, or off (60-minute dive bezel)
+  const gmtSel = $('gmtSel');
+  function setGmt(v){
+    root.setAttribute('data-bezel', v);
+    gmtSel.value = v;
+    // Tachymeter (chronograph): CHRONOMETER sits under BOVENKAMP at 12; otherwise at 6
+    $('chronoText').setAttribute('y', v === 'tacho' ? '-34' : '40');
+    if (v === 'off'){ bezelDeg = 0; applyBezel(); bezelSel.value = '0'; }
+    syncLegend();
+  }
+  setGmt(load('clockBezel') || 'black');
+  gmtSel.addEventListener('change', () => {
+    store('clockBezel', gmtSel.value);
+    setGmt(gmtSel.value);
   });
 
   checkServer();
