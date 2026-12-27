@@ -100,11 +100,6 @@ html[data-clock="only"] .tools{position:fixed;top:calc(env(safe-area-inset-top) 
 html[data-clock="only"] .panel{display:none}
 html[data-clock="only"] body{justify-content:center}
 /* Clock only on a phone or in landscape: stack the page in one centred column so the dial cannot slide sideways */
-html[data-clock="only"] body{flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:center;column-gap:0;padding:24px}
-html[data-clock="only"] .dial{width:min(86vw,calc(100vh - 40px),470px)}
-html[data-clock="only"], html[data-clock="only"] body{overflow:hidden;width:100%;margin:0}
-/* Clock only: the page is a fixed full-screen box with the clock in its centre, so no phone layout can shift it */
-html[data-clock="only"] body{position:fixed;inset:0;display:grid;place-items:center;padding:0}
 /* Phone: keep the top controls two to a row so the whole bar fits */
 @media (max-width:600px){
   .tools{gap:6px}
@@ -193,7 +188,8 @@ html[data-flip="on"] .back{opacity:1;visibility:visible}
 html[data-watch="movement"] .movement{visibility:visible}
 html[data-watch="movement"] .dial:not(.movement){visibility:hidden}
 /* Clock only: the readouts are hidden, so the clock sits alone in the middle */
-html[data-clock="only"] .flipwrap{display:none}
+html[data-clock="only"] .flipwrap{visibility:hidden;height:0;width:0;max-width:0;overflow:hidden;margin:0}
+html[data-clock="only"] body{column-gap:0}
 .mvPlate{fill:var(--face);stroke:var(--rim);stroke-width:2}
 .mvRing{fill:none;stroke:var(--rim);stroke-width:.8;opacity:.35}
 .mvBrass{fill:#b8923d;stroke:#6b5222;stroke-width:1}
