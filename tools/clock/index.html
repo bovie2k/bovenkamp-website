@@ -99,6 +99,9 @@ html[data-comp="tacho"] .num3{display:inline}
 html[data-clock="only"] .tools{position:fixed;top:calc(env(safe-area-inset-top) + 14px);right:14px;margin-bottom:0;z-index:3}
 html[data-clock="only"] .panel{display:none}
 html[data-clock="only"] body{justify-content:center}
+/* Clock only on a phone or in landscape: stack the page in one centred column so the dial cannot slide sideways */
+html[data-clock="only"] body{flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:center;column-gap:0;padding:24px}
+html[data-clock="only"] .dial{width:min(86vw,calc(100vh - 40px),470px)}
 /* Phone: keep the top controls two to a row so the whole bar fits */
 @media (max-width:600px){
   .tools{gap:6px}
