@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Enigma Machine Simulator</title>
+<title>Enigma</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232d3228'/%3E%3Ccircle cx='32' cy='32' r='23' fill='%23363b30' stroke='%23bfc2b2' stroke-width='3'/%3E%3Cpath d='M32 10V16M32 54V48M10 32H16M54 32H48M47.56 16.44L43.31 20.69M16.44 16.44L20.69 20.69M16.44 47.56L20.69 43.31M47.56 47.56L43.31 43.31' stroke='%23bfc2b2' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23ffd25a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 
 
@@ -204,6 +205,33 @@ select:focus,input:focus,textarea:focus,button:focus-visible,.finger:focus-visib
   .finger{height:72px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Phone layout */
+@media (max-width:600px){
+  body{padding:10px 6px}
+  .machine{padding:12px;gap:12px;border-radius:12px}
+  .brand{font-size:26px;letter-spacing:.2em}
+  .sub{font-size:10px;letter-spacing:.08em}
+  .bank{grid-template-columns:1fr;gap:10px}
+  .rotor{padding:10px}
+  .face{gap:8px}
+  .window{width:88px;height:88px}
+  .window .cur{font-size:44px}
+  .finger{height:80px}
+  .refl{padding:10px}
+  .keyboard{padding:10px}
+  .panel{padding:10px}
+  .path{gap:3px}
+  .path small{font-size:8px;letter-spacing:.02em}
+  .path span{font-size:14px;padding:3px 0}
+  .tape{padding:10px}
+  .tape pre{font-size:13px;letter-spacing:.08em}
+  .btn{min-height:42px;touch-action:manipulation}
+  .row2 .btn{flex:1 1 140px}
+  .key{touch-action:manipulation}
+  select,input,textarea{font-size:16px}
+  textarea.settings{font-size:14px}
+}
 </style>
 </head>
 <body>
